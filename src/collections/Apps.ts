@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { authenticatedOrPublished } from '../lib/access'
 
 export const Apps: CollectionConfig = {
   slug: 'apps',
@@ -8,7 +9,7 @@ export const Apps: CollectionConfig = {
     defaultColumns: ['title', 'appType', 'discontinued', 'order'],
     description: 'The cards on /apps. Also feeds the "15+ Apps" panel on the homepage carousel.',
   },
-  access: { read: () => true },
+  access: { read: authenticatedOrPublished },
   versions: { drafts: true },
   defaultSort: 'order',
   fields: [

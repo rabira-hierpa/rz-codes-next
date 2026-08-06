@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { authenticatedOrPublished } from '../lib/access'
 import { accentOptions } from '../lib/theme-options'
 import { iconKeyOptions } from '../icons'
 
@@ -11,7 +12,7 @@ export const Expertise: CollectionConfig = {
     defaultColumns: ['title', 'accent', 'order'],
     description: 'The "My Expertise" cards on the homepage.',
   },
-  access: { read: () => true },
+  access: { read: authenticatedOrPublished },
   versions: { drafts: true },
   defaultSort: 'order',
   fields: [

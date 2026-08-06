@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import React from 'react'
 
 import '../../styles/globals.css'
+import '../../styles/legacy.css'
 
 export const metadata: Metadata = {
   title: 'Rz Codes',

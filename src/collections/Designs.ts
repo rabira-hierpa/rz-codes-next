@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { authenticatedOrPublished } from '../lib/access'
 import {
   designCategoryOptions,
   designCategoryOrder,
@@ -14,7 +15,7 @@ export const Designs: CollectionConfig = {
     description:
       'The /designs gallery. Category drives which section an image appears under; it is derived from the filename at seed time.',
   },
-  access: { read: () => true },
+  access: { read: authenticatedOrPublished },
   versions: { drafts: true },
   defaultSort: 'order',
   hooks: {

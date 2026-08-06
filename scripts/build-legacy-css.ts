@@ -1,0 +1,188 @@
+/**
+ * Builds src/styles/legacy.css from the Gatsby component stylesheets.
+ *
+ * See docs/CSS-CASCADE-ANALYSIS.md §4. Concatenate in alphabetical path order
+ * (excluding Layout.css), then append the CASCADE RESOLUTION block so collisions
+ * resolve to what the Gatsby merged sheet actually rendered.
+ *
+ * Usage:
+ *   bun run build:legacy-css
+ *   GATSBY_SRC=/path/to/rz-codes.com bun run build:legacy-css
+ */
+
+import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const here = path.dirname(fileURLToPath(import.meta.url))
+const repoRoot = path.resolve(here, '..')
+const outFile = path.join(repoRoot, 'src/styles/legacy.css')
+
+const gatsbyRoot =
+  process.env.GATSBY_SRC || path.resolve(repoRoot, '../rz-codes.com')
+
+/** Alphabetical by path under src/. Layout.css is intentionally omitted. */
+const RELATIVE_SOURCES = [
+  'src/components/sections/AboutSection/AboutHero.css',
+  'src/components/sections/AboutSection/CompanyShowcase.css',
+  'src/components/sections/AboutSection/ContactForm.css',
+  'src/components/sections/AboutSection/WorkExperience.css',
+  'src/components/sections/AppsSection/AppsHero.css',
+  'src/components/sections/DesignsSection/DesignModal.css',
+  'src/components/sections/DesignsSection/DesignsHero.css',
+  'src/components/sections/FeaturedProjectsSection/ProjectCard.css',
+  'src/components/sections/GISProjectsSection/GISProjectCard.css',
+  'src/components/sections/GraphicsDesignsSection/DesignCard.css',
+  'src/components/sections/Hero/Hero.css',
+  'src/components/sections/ProjectsPageSection/AllGISProjects.css',
+  'src/components/sections/ProjectsPageSection/FeaturedGISProjects.css',
+  'src/components/sections/ProjectsPageSection/ProjectsHero.css',
+  'src/pages/designs.css',
+  'src/templates/BlogArchive/BlogArchive.css',
+  'src/templates/BlogPost/BlogPost.css',
+] as const
+
+/**
+ * Computed winners from the Gatsby build (docs/CSS-CASCADE-ANALYSIS.md §1–§3).
+ * Must stay last in the file.
+ */
+const CASCADE_RESOLUTION = `
+/* --- CASCADE RESOLUTION ---
+ * Do not edit the concatenated component files above to "fix" collisions.
+ * Change this block only. Spec: docs/CSS-CASCADE-ANALYSIS.md
+ */
+
+/* .hero-pattern — purple SVG (#3) + size from #2 + position from #1 */
+.hero-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='10' height='10' viewBox='0 0 10 10' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%239C92AC' fill-opacity='0.1' fill-rule='evenodd'%3E%3Ccircle cx='3' cy='3' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100px 100px;
+  background-position: 0 0, 40px 40px;
+}
+
+/* .animate-fade-in — DesignsHero winner (forwards required) */
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out forwards;
+}
+
+/* .animate-fade-in-up — DesignsHero timing; keyframe travel is 20px (below) */
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out forwards;
+}
+
+/* .animate-bounce — ProjectsHero overrides Tailwind site-wide */
+.animate-bounce {
+  animation: bounce 2s infinite;
+}
+
+/* .gis-project-card — AllGISProjects animation + GISProjectCard transition */
+.gis-project-card {
+  animation: cardFadeIn 0.6s ease-out forwards;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+/* .design-card — designs.css animation + DesignCard structural/transition */
+.design-card {
+  animation: cardFadeIn 0.5s ease-out forwards;
+  opacity: 0;
+  overflow: hidden;
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Surviving @keyframes fade-in-up body: 20px travel (DesignsHero), not 40px */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Surviving @keyframes bounce: ProjectsHero (includes translateX(-50%)) */
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0) translateX(-50%);
+  }
+  50% {
+    transform: translateY(-10px) translateX(-50%);
+  }
+}
+
+/* Hoisted globals that lived in one component sheet under Gatsby */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+* {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+::selection {
+  background-color: rgba(220, 38, 38, 0.3);
+  color: inherit;
+}
+
+.dark ::selection {
+  background-color: rgba(252, 165, 165, 0.3);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #dc2626;
+  outline-offset: 4px;
+}
+
+.dark button:focus-visible,
+.dark a:focus-visible {
+  outline-color: #fca5a5;
+}
+`
+
+function main() {
+  if (!existsSync(gatsbyRoot)) {
+    console.error(
+      `Gatsby source not found at ${gatsbyRoot}. Set GATSBY_SRC to the rz-codes.com repo root.`,
+    )
+    process.exit(1)
+  }
+
+  const parts: string[] = [
+    `/* AUTO-GENERATED by scripts/build-legacy-css.ts — do not hand-edit the concat section.
+ * Source: ${gatsbyRoot}
+ * Regenerated: ${new Date().toISOString()}
+ * Spec: docs/CSS-CASCADE-ANALYSIS.md
+ */
+`,
+  ]
+
+  for (const rel of RELATIVE_SOURCES) {
+    const abs = path.join(gatsbyRoot, rel)
+    if (!existsSync(abs)) {
+      console.error(`Missing source stylesheet: ${abs}`)
+      process.exit(1)
+    }
+    const body = readFileSync(abs, 'utf8').trimEnd()
+    parts.push(`\n/* ===== ${rel} ===== */\n${body}\n`)
+    console.log(`  + ${rel}`)
+  }
+
+  parts.push(CASCADE_RESOLUTION)
+
+  mkdirSync(path.dirname(outFile), { recursive: true })
+  writeFileSync(outFile, parts.join(''))
+  console.log(`\nWrote ${outFile} (${parts.join('').length} bytes, ${RELATIVE_SOURCES.length} files + CASCADE RESOLUTION)`)
+}
+
+main()

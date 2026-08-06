@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { authenticatedOrPublished } from '../lib/access'
 
 export const WorkExperience: CollectionConfig = {
   slug: 'work-experience',
@@ -10,10 +11,21 @@ export const WorkExperience: CollectionConfig = {
     description:
       'The timeline on /my-journey. Order controls top-to-bottom position; the timeline alternates left/right automatically.',
   },
-  access: { read: () => true },
+  access: { read: authenticatedOrPublished },
   versions: { drafts: true },
   defaultSort: 'order',
   fields: [
+    {
+      name: 'externalKey',
+      type: 'text',
+      required: true,
+      unique: true,
+      admin: {
+        description:
+          'Stable seed key: role__company__period. Unique so re-seeding cannot duplicate rows.',
+        position: 'sidebar',
+      },
+    },
     { name: 'role', type: 'text', required: true },
     { name: 'company', type: 'text', required: true },
     { name: 'location', type: 'text' },

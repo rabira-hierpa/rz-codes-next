@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: payload
+          POSTGRES_PASSWORD: payload
+          POSTGRES_DB: rz_codes
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U payload -d rz_codes"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DATABASE_URI: postgres://payload:payload@localhost:5432/rz_codes
+      PAYLOAD_SECRET: ci-test-secret-not-for-production
+      SEED_ADMIN_EMAIL: ci@example.com
+      SEED_ADMIN_PASSWORD: ci-password-not-for-production
+      NODE_ENV: test
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.1.36
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+
+      - name: Assert single lockfile
+        run: |
+          if [ -f package-lock.json ] || [ -f pnpm-lock.yaml ]; then
+            echo "Only bun.lockb is allowed"
+            exit 1
+          fi
+          test -f bun.lockb
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      - name: Migrate
+        run: bun run migrate
+
+      - name: Seed
+        run: bun run seed
+
+      - name: Integration tests
+        run: bun run test:int
+
+      - name: Install Playwright Chromium
+        run: bunx playwright install chromium --with-deps
+
+      - name: E2E
+        run: bun run test:e2e

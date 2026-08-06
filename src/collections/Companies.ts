@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { authenticatedOrPublished } from '../lib/access'
 
 export const Companies: CollectionConfig = {
   slug: 'companies',
@@ -8,7 +9,7 @@ export const Companies: CollectionConfig = {
     defaultColumns: ['name', 'url', 'order'],
     description: 'Logos in the "Companies I\'ve worked with" strip on /about.',
   },
-  access: { read: () => true },
+  access: { read: authenticatedOrPublished },
   versions: { drafts: true },
   defaultSort: 'order',
   fields: [

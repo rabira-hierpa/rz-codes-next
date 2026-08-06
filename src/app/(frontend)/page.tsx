@@ -1,30 +1,15 @@
-import { getPayload } from 'payload'
-import config from '@payload-config'
-
 /**
  * Placeholder home page.
  *
- * Its only job right now is to prove the stack is wired end to end: Next
- * renders, Payload's Local API connects to Postgres, and Tailwind + the theme
- * variables compile. The real Hero/Expertise/Projects/Insights sections replace
- * this during the component port.
+ * Proves Next + Tailwind + theme variables compile. Deliberately does NOT
+ * query Payload — `force-static` is load-bearing for the port (visitors must
+ * never hit Neon on the request path). Real sections replace this during the
+ * component port and use tagged Local API reads + afterChange revalidation.
  */
 export const dynamic = 'force-static'
 export const revalidate = 3600
 
-export default async function HomePage() {
-  let dbStatus: string
-  let userCount: number | null = null
-
-  try {
-    const payload = await getPayload({ config })
-    const { totalDocs } = await payload.count({ collection: 'users' })
-    userCount = totalDocs
-    dbStatus = 'connected'
-  } catch (err) {
-    dbStatus = err instanceof Error ? err.message : 'unknown error'
-  }
-
+export default function HomePage() {
   return (
     <div className="max-w-3xl mx-auto px-6 py-20 space-y-8">
       <div className="space-y-2">
@@ -43,20 +28,8 @@ export default async function HomePage() {
         <ul className="text-sm text-gray-600 dark:text-gray-400 space-y-1">
           <li>Next.js: rendering this page</li>
           <li>Tailwind: this box is styled</li>
-          <li>
-            Payload / Postgres:{' '}
-            {dbStatus === 'connected' ? (
-              <span className="text-green-600 dark:text-green-400">
-                connected ({userCount} user{userCount === 1 ? '' : 's'})
-              </span>
-            ) : (
-              <span className="text-primary-600 dark:text-primary-400">{dbStatus}</span>
-            )}
-          </li>
+          <li>Payload admin: <code className="font-mono">/admin</code></li>
         </ul>
-        <p className="text-sm text-gray-600 dark:text-gray-400 pt-2">
-          Admin panel: <code className="font-mono">/admin</code>
-        </p>
       </div>
     </div>
   )

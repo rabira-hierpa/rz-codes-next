@@ -332,6 +332,10 @@ export interface Company {
  */
 export interface WorkExperience {
   id: number;
+  /**
+   * Stable seed key: role__company__period. Unique so re-seeding cannot duplicate rows.
+   */
+  externalKey: string;
   role: string;
   company: string;
   location?: string | null;
@@ -609,6 +613,7 @@ export interface CompaniesSelect<T extends boolean = true> {
  * via the `definition` "work-experience_select".
  */
 export interface WorkExperienceSelect<T extends boolean = true> {
+  externalKey?: T;
   role?: T;
   company?: T;
   location?: T;

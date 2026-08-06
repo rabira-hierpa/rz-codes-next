@@ -22,7 +22,7 @@ const dirname = path.dirname(filename)
  * Media storage switches on the presence of a Vercel Blob token.
  *
  * Without this, local uploads fail outright for anyone who does not have a
- * cloud account — which is the whole point of `pnpm run setup` being one
+ * cloud account — which is the whole point of `bun run setup` being one
  * command. Absent token => Payload's built-in local-disk adapter.
  */
 const storagePlugins = process.env.BLOB_READ_WRITE_TOKEN
@@ -73,8 +73,8 @@ export default buildConfig({
      * Drizzle "push" mode syncs schema automatically in development.
      *
      * It is disabled outside development on purpose: production must only ever
-     * receive committed migrations (`pnpm run migrate:create` -> review the SQL
-     * -> commit -> `pnpm run ci` runs `payload migrate && next build`).
+     * receive committed migrations (`bun run migrate:create` -> review the SQL
+     * -> commit -> `bun run ci` runs `payload migrate && next build`).
      *
      * Mixing push and migrations against the same database is how you end up
      * with a production schema that no migration file describes.

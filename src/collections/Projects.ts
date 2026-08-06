@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { authenticatedOrPublished } from '../lib/access'
 import { accentOptions } from '../lib/theme-options'
 
 /**
@@ -19,7 +20,7 @@ export const Projects: CollectionConfig = {
     defaultColumns: ['title', 'featured', 'order'],
     description: 'GIS projects. Tick "Featured" for the rich cards at the top of /projects.',
   },
-  access: { read: () => true },
+  access: { read: authenticatedOrPublished },
   versions: { drafts: true },
   defaultSort: 'order',
   fields: [

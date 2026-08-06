@@ -1,8 +1,8 @@
 /**
  * Seeds Payload from scripts/seed-data/.
  *
- * Run with `bun run seed` (which is `payload run scripts/seed.ts`, so the config
- * and .env are already loaded).
+ * Run with `bun run seed`. Loads `.env` via dotenv when present; CI injects env
+ * vars directly.
  *
  * Flags:
  *   --update    overwrite existing rows. OFF by default, so re-running can never
@@ -14,7 +14,8 @@
  * See scripts/seed-data/README.md for why each normalization below exists.
  */
 
-import { getPayload } from 'payload'
+import 'dotenv/config'
+import { getPayload, type CollectionSlug } from 'payload'
 import config from '@payload-config'
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
@@ -50,6 +51,8 @@ const SEEDED_COLLECTIONS = [
   'work-experience',
   'expertise',
 ] as const
+
+type SeedCollection = (typeof SEEDED_COLLECTIONS)[number]
 
 async function main() {
   const payload = await getPayload({ config })
@@ -115,9 +118,14 @@ async function main() {
    * Local API creates default to draft while the front end reads published —
    * the seed would report success and every page would render empty.
    */
-  async function upsert(collection: string, key: string, value: string, data: Record<string, unknown>) {
+  async function upsert(
+    collection: SeedCollection,
+    key: string,
+    value: string,
+    data: Record<string, unknown>,
+  ) {
     const existing = await payload.find({
-      collection,
+      collection: collection as CollectionSlug,
       where: { [key]: { equals: value } },
       limit: 1,
       depth: 0,
@@ -128,7 +136,7 @@ async function main() {
       if (!UPDATE) return bump(collection, 'skipped')
       if (!DRY) {
         await payload.update({
-          collection,
+          collection: collection as CollectionSlug,
           id: existing.docs[0].id,
           data: { ...data, _status: 'published' },
           overrideAccess: true,
@@ -139,7 +147,7 @@ async function main() {
 
     if (!DRY) {
       await payload.create({
-        collection,
+        collection: collection as CollectionSlug,
         data: { ...data, _status: 'published' },
         overrideAccess: true,
       })
@@ -246,9 +254,13 @@ async function main() {
   }
 
   // --- work experience -------------------------------------------------------
+  // role alone is not unique (two "Senior Software Engineer" at Excellerent).
+  // externalKey is the natural key; upsert on that field, never on role.
   const roles = read<any[]>('work-experience.json')
   for (const r of roles) {
-    await upsert('work-experience', 'role', `${r.role}__${r.company}__${r.period}`, {
+    const externalKey = `${r.role}__${r.company}__${r.period}`
+    await upsert('work-experience', 'externalKey', externalKey, {
+      externalKey,
       role: r.role,
       company: r.company,
       location: r.location,
@@ -257,41 +269,6 @@ async function main() {
       description: r.description,
       achievements: list(r.achievements),
       order: r.order,
-    }).catch(async () => {
-      // role alone is not unique (two "Senior Software Engineer" entries at
-      // Excellerent), so fall back to a composite match.
-      const existing = await payload.find({
-        collection: 'work-experience',
-        where: {
-          and: [
-            { role: { equals: r.role } },
-            { company: { equals: r.company } },
-            { period: { equals: r.period } },
-          ],
-        },
-        limit: 1,
-        overrideAccess: true,
-      })
-      if (existing.totalDocs === 0 && !DRY) {
-        await payload.create({
-          collection: 'work-experience',
-          data: {
-            role: r.role,
-            company: r.company,
-            location: r.location,
-            period: r.period,
-            type: r.type,
-            description: r.description,
-            achievements: list(r.achievements),
-            order: r.order,
-            _status: 'published',
-          },
-          overrideAccess: true,
-        })
-        bump('work-experience', 'created')
-      } else {
-        bump('work-experience', 'skipped')
-      }
     })
   }
 
