@@ -1,0 +1,160 @@
+[
+  {
+    "order": 0,
+    "role": "Senior Frontend Software Engineer",
+    "company": "CONFIDENTIAL",
+    "location": "Abu Dhabi, UAE (Onsite)",
+    "period": "2025 - Present",
+    "type": "Full-Time",
+    "description": "Working on AI integration and advanced ESRI features for mapping solutions.",
+    "achievements": [
+      "Integrated AI (LLM/Agent workflow) to maps",
+      "Implemented UI design to match business needs",
+      "Supported team with advanced ESRI features"
+    ]
+  },
+  {
+    "order": 1,
+    "role": "Senior Software Engineer",
+    "company": "Softpositive",
+    "location": "Remote",
+    "period": "2022 - 2025",
+    "type": "Full-Time",
+    "description": "Architecting real-time monitoring platforms with Firebase, Next.js, and advanced GIS visualization using Mapbox, Leaflet, Kepler.gl, and Deck.gl.",
+    "achievements": [
+      "Designed platforms for real-time monitoring and historical analysis",
+      "Integrated 3D visualization with Kepler and Deck.gl",
+      "Implemented GitLab CI/CD pipelines with Nx Monorepo",
+      "Built ML models using GCP for noise and vibration forecasting",
+      "Optimized data processing with BigQuery and Cloud Functions",
+      "Delivered responsive interfaces with React and Next.js"
+    ]
+  },
+  {
+    "order": 2,
+    "role": "Senior Software Engineer",
+    "company": "Excellerent Solutions",
+    "location": "Remote",
+    "period": "2022 - 2023",
+    "type": "Full-Time",
+    "description": "Led CI/CD automation and developed features for high-volume applications using React Native, Nest.js, Salesforce, and Redis.",
+    "achievements": [
+      "Orchestrated fully automated CI/CD lifecycle",
+      "Developed features for SPA using React Native and Nest.js",
+      "Delivered five bug-free releases on schedule",
+      "Reduced system failure rate by 75% through load testing",
+      "Acted as team lead managing requirement changes"
+    ]
+  },
+  {
+    "order": 3,
+    "role": "Software Engineer",
+    "company": "Excellerent Solutions",
+    "location": "Remote",
+    "period": "2021 - 2022",
+    "type": "Full-Time",
+    "description": "Developed complex web applications, Chrome Extensions, and SDKs using React, TypeScript, Node.js, and PostgreSQL.",
+    "achievements": [
+      "Managed complete SDLC for four web apps and Chrome Extensions",
+      "Built REST APIs with Node.js, TypeORM, Redis, and PostgreSQL",
+      "Established fully automated CI/CD pipelines",
+      "Performed Jest and React Testing Library tests",
+      "Facilitated onboarding of new team members"
+    ]
+  },
+  {
+    "order": 4,
+    "role": "GIS Research Analyst",
+    "company": "World Resources Institute",
+    "location": "Remote (Freelance)",
+    "period": "2024",
+    "type": "Freelance",
+    "description": "Conducted public transport accessibility analyses for 10 African cities and developed ArcGIS web apps for integrated accessibility mapping.",
+    "achievements": [
+      "Analyzed accessibility for 10 cities using Conveyal tool",
+      "Developed ArcGIS web apps for integrated platform",
+      "Maintained Digital Transport for Africa (DT4A) website",
+      "Prepared research papers and WRI technical notes",
+      "Provided technical support for AATB transport studies"
+    ]
+  },
+  {
+    "order": 5,
+    "role": "Senior Software Engineer",
+    "company": "Teknika Corporation",
+    "location": "Panama City Beach, Florida (Remote)",
+    "period": "2022",
+    "type": "Contract",
+    "description": "Led development of scalable React applications with Redux and REST APIs within agile teams.",
+    "achievements": [
+      "Spearheaded pivotal projects using React and Redux",
+      "Consolidated legacy codebases into unified mono repository",
+      "Implemented CI/CD pipelines on Azure DevOps",
+      "Led knowledge-sharing sessions",
+      "Delivered high-quality solutions on tight timelines"
+    ]
+  },
+  {
+    "order": 6,
+    "role": "GIS Developer",
+    "company": "Integration Consulting Group",
+    "location": "Remote (Freelance)",
+    "period": "2021",
+    "type": "Freelance",
+    "description": "Mapped settlements and designed mini-grid power plant maps for rural electrification projects using JOSM and QGIS.",
+    "achievements": [
+      "Mapped ten settlements using JOSM and QGIS",
+      "Conducted data analysis for project planning",
+      "Planned distribution of mini-grids for business modeling",
+      "Designed power plant maps for settlements",
+      "Delivered technical presentations on cost estimation"
+    ]
+  },
+  {
+    "order": 7,
+    "role": "Software Engineer",
+    "company": "Med Innovations",
+    "location": "Addis Ababa, Ethiopia",
+    "period": "2018 - 2020",
+    "type": "Full-Time",
+    "description": "Developed restaurant management system features using React and LoopBack with Agile methodologies.",
+    "achievements": [
+      "Developed new software features for restaurant management system",
+      "Implemented multiple table reservation features",
+      "Introduced state management for class-based components",
+      "Added admin panel with dashboard and report generation",
+      "Wrote UI component tests using Jest"
+    ]
+  },
+  {
+    "order": 8,
+    "role": "GIS Developer",
+    "company": "World Resources Institute",
+    "location": "Addis Ababa, Ethiopia",
+    "period": "2018 - 2019",
+    "type": "Full-Time",
+    "description": "Supported Federal and Addis Ababa Transport Authority in managing digital public transport GIS and GTFS databases.",
+    "achievements": [
+      "Updated and managed digital public transport databases",
+      "Developed tool for accessibility analysis",
+      "Built web-based GIS applications",
+      "Provided technical support for AddisMap mobile app",
+      "Trained volunteers on GIS technologies (Python, QGIS, JOSM, OSM)"
+    ]
+  },
+  {
+    "order": 9,
+    "role": "Junior Software Engineer",
+    "company": "Ethiopian Airlines",
+    "location": "Addis Ababa, Ethiopia",
+    "period": "2017 - 2018",
+    "type": "Internship → Full-Time",
+    "description": "Developed mobile application for Ethiopian e-VISA system using Xamarin, ASP.NET, and C# with SOLID principles and Agile methodologies.",
+    "achievements": [
+      "Developed cross-platform mobile app using Xamarin",
+      "Applied SOLID principles and Agile/Scrum methodologies",
+      "Refined requirements with business owners",
+      "Successfully deployed e-VISA mobile application"
+    ]
+  }
+]

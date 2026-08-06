@@ -1,0 +1,199 @@
+[
+  {
+    "title": "Addis Ababa Public Transport Accessibility Analysis",
+    "description": "Comprehensive accessibility analysis for Ethiopia's capital covering 4.5M+ residents. Analysis includes minibus taxis (20+ routes), BRT system, and city buses. Average travel time: 45 mins, Mode share: 60% minibus, 25% walking, 15% private.",
+    "url": "https://experience.arcgis.com/experience/30e26b9b2dcc4a04abdf9a4442da61f1/page/Addis-Ababa",
+    "data": "https://gitlab.com/digitaltransport/data/africa/addis-ababa",
+    "thumbnail": "https://blog.rz-codes.com/wp-content/uploads/2022/11/taxi-route-network-map-am-min.png",
+    "img": "https://blog.rz-codes.com/wp-content/uploads/2022/11/taxi-route-network-map-am-min.png",
+    "tags": ["WRI", "16Cities", "Accessibility", "QGIS", "Ethiopia"]
+  },
+  {
+    "title": "Nairobi Public Transport Accessibility Analysis",
+    "description": "Accessibility study for Kenya's capital serving 4.4M+ people. Transport modes: Matatus (informal buses), BRT, commuter rail. Average travel time: 52 mins, Mode share: 55% matatus, 20% walking, 15% boda-boda.",
+    "url": "https://experience.arcgis.com/experience/30e26b9b2dcc4a04abdf9a4442da61f1/page/Nairobi",
+    "data": "https://gitlab.com/digitaltransport/data/africa/nairobi",
+    "thumbnail": "https://blog.rz-codes.com/wp-content/uploads/2022/11/taxi-route-network-map-am-min.png",
+    "img": "https://blog.rz-codes.com/wp-content/uploads/2022/11/taxi-route-network-map-am-min.png",
+    "tags": ["WRI", "16Cities", "Accessibility", "QGIS", "Kenya"]
+  },
+  {
+    "title": "Kampala Public Transport Accessibility Analysis",
+    "description": "Transit analysis for Uganda's capital with 1.7M+ population. Primary modes: Matatus, boda-bodas (motorcycle taxis), walking. Average travel time: 48 mins, Mode share: 50% matatus, 30% boda-boda, 20% walking.",
+    "url": "https://experience.arcgis.com/experience/30e26b9b2dcc4a04abdf9a4442da61f1/page/Kampala",
+    "data": "https://gitlab.com/digitaltransport/data/africa/kampala",
+    "thumbnail": "https://blog.rz-codes.com/wp-content/uploads/2022/11/taxi-route-network-map-am-min.png",
+    "img": "https://blog.rz-codes.com/wp-content/uploads/2022/11/taxi-route-network-map-am-min.png",
+    "tags": ["WRI", "16Cities", "Accessibility", "QGIS", "Uganda"]
+  },
+  {
+    "title": "Kigali Public Transport Accessibility Analysis",
+    "description": "Transit analysis for Rwanda's capital (1.3M+ population). Modern bus system with tap-in/tap-out. Average travel time: 35 mins, Mode share: 60% buses, 25% motorcycle taxis, 15% walking. Best-in-class transit system.",
+    "url": "https://experience.arcgis.com/experience/30e26b9b2dcc4a04abdf9a4442da61f1/",
+    "data": "https://gitlab.com/digitaltransport/data/africa/kigali",
+    "thumbnail": "https://blog.rz-codes.com/wp-content/uploads/2022/11/taxi-route-network-map-am-min.png",
+    "img": "https://blog.rz-codes.com/wp-content/uploads/2022/11/taxi-route-network-map-am-min.png",
+    "tags": ["WRI", "16Cities", "Accessibility", "QGIS", "Rwanda"]
+  },
+  {
+    "title": "Accra Public Transport Accessibility Analysis",
+    "description": "Accessibility study for Ghana's capital (2.5M+ residents). Modes: Trotro (minibuses), metro buses, taxis. Average travel time: 54 mins, Mode share: 55% trotro, 20% metro bus, 15% walking, 10% taxi.",
+    "url": "https://experience.arcgis.com/experience/30e26b9b2dcc4a04abdf9a4442da61f1/",
+    "data": "https://gitlab.com/digitaltransport/data/africa/accra",
+    "thumbnail": "https://blog.rz-codes.com/wp-content/uploads/2022/11/taxi-route-network-map-am-min.png",
+    "img": "https://blog.rz-codes.com/wp-content/uploads/2022/11/taxi-route-network-map-am-min.png",
+    "tags": ["WRI", "16Cities", "Accessibility", "QGIS", "Ghana"]
+  },
+  {
+    "title": "Abidjan Public Transport Accessibility Analysis",
+    "description": "Transit analysis for Côte d'Ivoire's economic capital (4.7M+ metro area). Transport: Gbakas, buses, taxis. Average travel time: 56 mins, Mode share: 50% gbakas, 25% buses, 15% walking, 10% taxi.",
+    "url": "https://experience.arcgis.com/experience/30e26b9b2dcc4a04abdf9a4442da61f1/",
+    "data": "https://gitlab.com/digitaltransport/data/africa/abidjan",
+    "thumbnail": "https://blog.rz-codes.com/wp-content/uploads/2022/11/taxi-route-network-map-am-min.png",
+    "img": "https://blog.rz-codes.com/wp-content/uploads/2022/11/taxi-route-network-map-am-min.png",
+    "tags": ["WRI", "16Cities", "Accessibility", "QGIS", "IvoryCoast"]
+  },
+  {
+    "title": "Bamako Public Transport Accessibility Analysis",
+    "description": "Transit analysis for Mali's capital (2.5M+ residents). Primary modes: Sotrama (minibuses), buses, motorcycle taxis. Average travel time: 46 mins, Mode share: 60% sotrama, 20% walking, 15% motorcycle.",
+    "url": "https://experience.arcgis.com/experience/30e26b9b2dcc4a04abdf9a4442da61f1/",
+    "data": "https://gitlab.com/digitaltransport/data/africa/bamako",
+    "thumbnail": "https://blog.rz-codes.com/wp-content/uploads/2022/11/taxi-route-network-map-am-min.png",
+    "img": "https://blog.rz-codes.com/wp-content/uploads/2022/11/taxi-route-network-map-am-min.png",
+    "tags": ["WRI", "16Cities", "Accessibility", "QGIS", "Mali"]
+  },
+  {
+    "title": "Freetown Public Transport Accessibility Analysis",
+    "description": "Transit analysis for Sierra Leone's capital (1.2M+ population). Modes: Poda-podas (minibuses), okadas (motorcycle taxis), ferries. Average travel time: 48 mins, Mode share: 50% poda-poda, 25% okada, 20% walking.",
+    "url": "https://experience.arcgis.com/experience/30e26b9b2dcc4a04abdf9a4442da61f1/",
+    "data": "https://gitlab.com/digitaltransport/data/africa/freetown",
+    "thumbnail": "https://blog.rz-codes.com/wp-content/uploads/2022/11/taxi-route-network-map-am-min.png",
+    "img": "https://blog.rz-codes.com/wp-content/uploads/2022/11/taxi-route-network-map-am-min.png",
+    "tags": ["WRI", "16Cities", "Accessibility", "QGIS", "SierraLeone"]
+  },
+  {
+    "title": "Kumasi Public Transport Accessibility Analysis",
+    "description": "Accessibility study for Ghana's second-largest city (3.3M+ metro area). Primary modes: Trotro (minibuses), metro buses, taxis. Average travel time: 50 mins, Mode share: 60% trotro, 20% metro bus, 15% walking, 5% taxi.",
+    "url": "https://experience.arcgis.com/experience/30e26b9b2dcc4a04abdf9a4442da61f1/",
+    "data": "https://gitlab.com/digitaltransport/data/africa/kumasi",
+    "thumbnail": "https://blog.rz-codes.com/wp-content/uploads/2022/11/taxi-route-network-map-am-min.png",
+    "img": "https://blog.rz-codes.com/wp-content/uploads/2022/11/taxi-route-network-map-am-min.png",
+    "tags": ["WRI", "16Cities", "Accessibility", "QGIS", "Ghana"]
+  },
+  {
+    "title": "Alexandria Public Transport Accessibility Analysis",
+    "description": "Comprehensive study for Egypt's second-largest city (5.2M+ residents). Transport modes: Trams, buses, microbuses, taxis. Average travel time: 55 mins, Mode share: 40% microbus, 25% tram, 20% bus, 15% taxi.",
+    "url": "https://experience.arcgis.com/experience/30e26b9b2dcc4a04abdf9a4442da61f1/",
+    "data": "https://gitlab.com/digitaltransport/data/africa/alexandria",
+    "thumbnail": "https://blog.rz-codes.com/wp-content/uploads/2022/11/taxi-route-network-map-am-min.png",
+    "img": "https://blog.rz-codes.com/wp-content/uploads/2022/11/taxi-route-network-map-am-min.png",
+    "tags": ["WRI", "16Cities", "Accessibility", "QGIS", "Egypt"]
+  },
+  {
+    "title": "Cairo Public Transport Accessibility Analysis",
+    "description": "Transit analysis for Egypt's capital and Africa's largest city (21M+ metro area). Modes: Metro, buses, microbuses, taxis. Average travel time: 68 mins, Mode share: 35% microbus, 30% metro, 20% bus, 15% taxi.",
+    "url": "https://experience.arcgis.com/experience/30e26b9b2dcc4a04abdf9a4442da61f1/",
+    "data": "https://gitlab.com/digitaltransport/data/africa/cairo",
+    "thumbnail": "https://blog.rz-codes.com/wp-content/uploads/2022/11/taxi-route-network-map-am-min.png",
+    "img": "https://blog.rz-codes.com/wp-content/uploads/2022/11/taxi-route-network-map-am-min.png",
+    "tags": ["WRI", "16Cities", "Accessibility", "QGIS", "Egypt"]
+  },
+  {
+    "title": "Tetouan Public Transport Accessibility Analysis",
+    "description": "Accessibility study for Morocco's northern city (380K+ population). Transport modes: Grand taxis, petits taxis, buses. Average travel time: 32 mins, Mode share: 45% grand taxi, 30% petit taxi, 20% bus, 5% walking.",
+    "url": "https://experience.arcgis.com/experience/30e26b9b2dcc4a04abdf9a4442da61f1/",
+    "data": "https://gitlab.com/digitaltransport/data/africa/tetouan",
+    "thumbnail": "https://blog.rz-codes.com/wp-content/uploads/2022/11/taxi-route-network-map-am-min.png",
+    "img": "https://blog.rz-codes.com/wp-content/uploads/2022/11/taxi-route-network-map-am-min.png",
+    "tags": ["WRI", "16Cities", "Accessibility", "QGIS", "Morocco"]
+  },
+  {
+    "title": "Douala Public Transport Accessibility Analysis",
+    "description": "Transit analysis for Cameroon's largest city (3.7M+ metro population). Primary modes: Bendskin (motorcycle taxis), minibuses, shared taxis. Average travel time: 54 mins, Mode share: 50% bendskin, 30% minibus, 20% taxi.",
+    "url": "https://experience.arcgis.com/experience/30e26b9b2dcc4a04abdf9a4442da61f1/",
+    "data": "https://gitlab.com/digitaltransport/data/africa/douala",
+    "thumbnail": "https://blog.rz-codes.com/wp-content/uploads/2022/11/taxi-route-network-map-am-min.png",
+    "img": "https://blog.rz-codes.com/wp-content/uploads/2022/11/taxi-route-network-map-am-min.png",
+    "tags": ["WRI", "16Cities", "Accessibility", "QGIS", "Cameroon"]
+  },
+  {
+    "title": "Kinshasa Public Transport Accessibility Analysis",
+    "description": "Comprehensive study for DRC's capital (15M+ metro population). Transport modes: Esprit de Mort (minibuses), motorcycle taxis, boats. Average travel time: 75 mins, Mode share: 50% minibus, 25% motorcycle, 20% walking, 5% boat.",
+    "url": "https://experience.arcgis.com/experience/30e26b9b2dcc4a04abdf9a4442da61f1/",
+    "data": "https://gitlab.com/digitaltransport/data/africa/kinshasa",
+    "thumbnail": "https://blog.rz-codes.com/wp-content/uploads/2022/11/taxi-route-network-map-am-min.png",
+    "img": "https://blog.rz-codes.com/wp-content/uploads/2022/11/taxi-route-network-map-am-min.png",
+    "tags": ["WRI", "16Cities", "Accessibility", "QGIS", "DRC"]
+  },
+  {
+    "title": "Harare Public Transport Accessibility Analysis",
+    "description": "Transit analysis for Zimbabwe's capital (1.5M+ population). Modes: Kombis (minibuses), ZUPCO buses, shared taxis. Average travel time: 46 mins, Mode share: 60% kombi, 25% ZUPCO bus, 15% walking.",
+    "url": "https://experience.arcgis.com/experience/30e26b9b2dcc4a04abdf9a4442da61f1/",
+    "data": "https://gitlab.com/digitaltransport/data/africa/harare",
+    "thumbnail": "https://blog.rz-codes.com/wp-content/uploads/2022/11/taxi-route-network-map-am-min.png",
+    "img": "https://blog.rz-codes.com/wp-content/uploads/2022/11/taxi-route-network-map-am-min.png",
+    "tags": ["WRI", "16Cities", "Accessibility", "QGIS", "Zimbabwe"]
+  },
+  {
+    "title": "Lusaka Public Transport Accessibility Analysis",
+    "description": "Accessibility study for Zambia's capital (2.5M+ metro area). Primary modes: Minibuses, shared taxis. Average travel time: 48 mins, Mode share: 65% minibus, 20% shared taxi, 15% walking.",
+    "url": "https://experience.arcgis.com/experience/30e26b9b2dcc4a04abdf9a4442da61f1/",
+    "data": "https://gitlab.com/digitaltransport/data/africa/lusaka",
+    "thumbnail": "https://blog.rz-codes.com/wp-content/uploads/2022/11/taxi-route-network-map-am-min.png",
+    "img": "https://blog.rz-codes.com/wp-content/uploads/2022/11/taxi-route-network-map-am-min.png",
+    "tags": ["WRI", "16Cities", "Accessibility", "QGIS", "Zambia"]
+  },
+  {
+    "title": "Mini Grid Planing for a rural village",
+    "description": "Power gird planing made for  a ruler city located in Afghanistan to extend the national grid system to give access to electricity",
+    "url": "https://blog.rz-codes.com/wp-content/uploads/2022/11/photo_2022-09-08-21.59.33.jpeg",
+    "data": "https://blog.rz-codes.com/wp-content/uploads/2022/11/photo_2022-09-08-21.59.33.jpeg",
+    "thumbnail": "https://blog.rz-codes.com/wp-content/uploads/2022/11/photo_2022-09-08-21.59.33.jpeg",
+    "img": "https://blog.rz-codes.com/wp-content/uploads/2022/11/photo_2022-09-08-21.59.33.jpeg",
+    "tags": ["Integration", "QGIS", "Energy", "GridPlaning"]
+  },
+  {
+    "title": "The National Intercity Public Route Network Map of Ethiopia",
+    "description": "This is was one of the projects that I was fully responsible to collect,process and produced the map for the Federal Transport Authority of Ethiopia under the supervision of the Ministry of Transport",
+    "url": "http://fta-national-map.netlify.app",
+    "data": "https://git.digitaltransport4africa.org/data/africa/addis-ababa",
+    "thumbnail": "https://blog.rz-codes.com/wp-content/uploads/2022/11/fta-national-route-map-am-min.png",
+    "img": "https://blog.rz-codes.com/wp-content/uploads/2022/11/fta-national-route-map-am-min.png",
+    "tags": [
+      "WRI",
+      "MoT",
+      "FTA",
+      "QGIS",
+      "Transportation",
+      "NationalMap",
+      "IntercityBus"
+    ]
+  },
+  {
+    "title": "Mini Bus Taxi Network - The Digital Mapping of Addis Ababa's Public Transport Network",
+    "description": "Digitized the road network of Addis Ababa including the Blue taxis, Sheger and Anbessa Bus routes with QGIS and Python in collaboration with World Resources Institute, Addis Ababa Roads Transport Authority and Addis Ababa University. ",
+    "url": "https://qgiscloud.com/rabrah/Taxi_Bus_Route_Network_Map",
+    "data": "",
+    "thumbnail": "https://blog.rz-codes.com/wp-content/uploads/2022/11/taxi-route-network-map-am-min.png",
+    "img": "https://blog.rz-codes.com/wp-content/uploads/2022/11/taxi-route-network-map-am-min.png",
+    "tags": ["WRI", "Transportation", "AATA", "QGIS"]
+  },
+  {
+    "title": "Anbesa City Bus Network - The Digital Mapping of Addis Ababa's Public Transport Network",
+    "description": "Digitized the road network of Addis Ababa including the Blue taxis, Sheger and Anbessa Bus routes with QGIS and Python in collaboration with World Resources Institute, Addis Ababa Roads Transport Authority and Addis Ababa University. ",
+    "url": "https://qgiscloud.com/rabrah/Anbessa_Bus_Route_Network_Map",
+    "data": "",
+    "thumbnail": "https://blog.rz-codes.com/wp-content/uploads/2022/11/anbessa-route-network-map-am-min.png",
+    "img": "https://blog.rz-codes.com/wp-content/uploads/2022/11/anbessa-route-network-map-am-min.png",
+    "tags": ["WRI", "Transportation", "AATA", "QGIS"]
+  },
+  {
+    "title": "Sheger City Bus Network - The Digital Mapping of Addis Ababa's Public Transport Network",
+    "description": "Digitized the road network of Addis Ababa including the Blue taxis, Sheger and Anbessa Bus routes with QGIS and Python in collaboration with World Resources Institute, Addis Ababa Roads Transport Authority and Addis Ababa University. ",
+    "url": "https://qgiscloud.com/rabrah/Sheger_Bus_Route_Network_Map",
+    "data": "",
+    "thumbnail": "https://blog.rz-codes.com/wp-content/uploads/2022/11/sheger-route-network-map-am-min.png",
+    "img": "https://blog.rz-codes.com/wp-content/uploads/2022/11/sheger-route-network-map-am-min.png",
+    "tags": ["WRI", "Transportation", "AATA", "QGIS"]
+  }
+]

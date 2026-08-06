@@ -1,0 +1,145 @@
+{
+  "_comment": "Extracted from rz-codes.com/src/components/sections/Hero/Hero.js (616 lines) plus the section headers of the homepage sections. Seeds the `homePage` global.",
+
+  "hero": {
+    "greeting": "> Hello, I'm",
+    "name": "Rabra Hierpa",
+    "_typewriterComment": "Rendered by react-type-animation. Each phrase is followed by a 2000ms pause in the source sequence. The container is a hard h-12 md:h-14, so enforce maxLength 24 or long phrases clip mid-glyph.",
+    "typewriterPhrases": [
+      "GIS Developer",
+      "Full Stack Engineer",
+      "Graphic Designer",
+      "Problem Solver"
+    ],
+    "typewriterPauseMs": 2000,
+    "typewriterSpeed": 50,
+    "description": "Mapping cities, building applications, designing experiences. Transforming complex spatial data into elegant solutions across Africa and beyond.",
+    "_descriptionComment": "148 chars today. Enforce maxLength 180 — longer copy pushes the CTAs down until the absolute bottom-8 scroll indicator overlaps the stat counters.",
+
+    "_skillsComment": "gradient values MUST come from SKILL_GRADIENTS in src/lib/theme-options.ts. Free text here means Tailwind purges the class and the pill renders unstyled.",
+    "skills": [
+      { "name": "React", "gradient": "from-blue-400 to-cyan-400" },
+      { "name": "Node.js", "gradient": "from-green-400 to-emerald-400" },
+      { "name": "PostGIS", "gradient": "from-purple-400 to-pink-400" },
+      { "name": "Leaflet", "gradient": "from-yellow-400 to-orange-400" },
+      { "name": "Python", "gradient": "from-indigo-400 to-blue-400" },
+      { "name": "QGIS", "gradient": "from-teal-400 to-green-400" },
+      { "name": "Ruby on Rails", "gradient": "from-red-400 to-rose-400" },
+      { "name": "Photoshop", "gradient": "from-blue-500 to-indigo-600" }
+    ],
+
+    "ctas": [
+      { "label": "Explore My Work", "href": "/projects", "style": "gradient" },
+      { "label": "View Blog", "href": "/blog", "style": "outline" }
+    ],
+    "_ctaComment": "The 'View Blog' target is contested: Header.js links to https://blog.rz-codes.com while this button, LatestInsightsSection and Footer all link to /blog. Resolve to one canonical target during the port.",
+
+    "_statsComment": "MANUAL literals that already disagree with the data: apps.json has 19 entries but this says 15+, and /apps computes its count live — so the site currently shows '15+' on / and '19' on /apps. Decide per stat: derive via payload.count() or keep a literal with admin helper text.",
+    "stats": [
+      { "label": "Cities Mapped", "value": "16+" },
+      { "label": "Apps Built", "value": "15+" },
+      { "label": "Designs Created", "value": "50+" }
+    ]
+  },
+
+  "_panelsComment": "Three structurally DIFFERENT components behind a `type` discriminator — they share almost no markup. Model as a Payload blocks field with exactly these three block types, minRows 3, maxRows 3. A flat array invites a 4th panel that renders nothing but an empty 600px glass box with a dead progress dot. Auto-rotates every 10000ms.",
+  "carouselRotationMs": 10000,
+  "panels": [
+    {
+      "type": "gis",
+      "title": "GIS Expert",
+      "subtitle": "Transforming Cities Across Africa",
+      "stat": "16 Cities",
+      "description": "Public transport accessibility analysis",
+      "thumbnail": "https://blog.rz-codes.com/wp-content/uploads/2022/11/taxi-route-network-map-am-min.png",
+      "regions": [
+        {
+          "name": "East Africa",
+          "cities": [
+            { "city": "Addis Ababa", "country": "Ethiopia", "color": "#dc2626" },
+            { "city": "Nairobi", "country": "Kenya", "color": "#ea580c" },
+            { "city": "Kampala", "country": "Uganda", "color": "#ca8a04" },
+            { "city": "Kigali", "country": "Rwanda", "color": "#16a34a" }
+          ]
+        },
+        {
+          "name": "West Africa",
+          "cities": [
+            { "city": "Abidjan", "country": "Côte d'Ivoire", "color": "#0891b2" },
+            { "city": "Accra", "country": "Ghana", "color": "#7c3aed" },
+            { "city": "Bamako", "country": "Mali", "color": "#db2777" },
+            { "city": "Freetown", "country": "Sierra Leone", "color": "#059669" },
+            { "city": "Kumasi", "country": "Ghana", "color": "#d97706" }
+          ]
+        },
+        {
+          "name": "North Africa",
+          "cities": [
+            { "city": "Alexandria", "country": "Egypt", "color": "#2563eb" },
+            { "city": "Cairo", "country": "Egypt", "color": "#dc2626" },
+            { "city": "Tetouan", "country": "Morocco", "color": "#0284c7" }
+          ]
+        },
+        {
+          "name": "Central Africa",
+          "cities": [
+            { "city": "Douala", "country": "Cameroon", "color": "#65a30d" },
+            { "city": "Kinshasa", "country": "DRC", "color": "#c026d3" }
+          ]
+        },
+        {
+          "name": "Southern Africa",
+          "cities": [
+            { "city": "Harare", "country": "Zimbabwe", "color": "#ea580c" },
+            { "city": "Lusaka", "country": "Zambia", "color": "#7c3aed" }
+          ]
+        }
+      ],
+      "_cityCountComment": "16 cities total (4+5+3+2+2), matching the '16 Cities' stat. The per-city hex colors are inline style values, not Tailwind classes, so they are safe as free text."
+    },
+    {
+      "type": "developer",
+      "title": "Full Stack Developer",
+      "subtitle": "Building Scalable Web Solutions",
+      "stat": "15+ Apps",
+      "description": "From startups to enterprise",
+      "thumbnail": "https://blog.rz-codes.com/wp-content/uploads/2022/11/soundsite.png",
+      "apps": [
+        { "name": "SoundSite", "icon": "🎵", "tech": "React • Firebase • Mapbox", "category": "Location Intelligence" },
+        { "name": "MarketPros", "icon": "🏘️", "tech": "React • .NET • Azure", "category": "Real Estate" },
+        { "name": "Cleos Welt", "icon": "🐾", "tech": "Rails • TailwindCSS", "category": "Insurance" },
+        { "name": "Fatch", "icon": "🤝", "tech": "Rails • AI • Postgres", "category": "B2B Platform" }
+      ],
+      "_appsComment": "Rendered as a 2x2 grid — keep minRows/maxRows at 4 or the layout breaks."
+    },
+    {
+      "type": "designer",
+      "title": "Graphic Designer",
+      "subtitle": "Crafting Visual Stories",
+      "stat": "50+ Designs",
+      "description": "From concept to creation",
+      "designs": [
+        "https://blog.rz-codes.com/wp-content/uploads/2022/11/Ye-Enat-Aynoch-Movie-Poster-scaled.jpg",
+        "https://blog.rz-codes.com/wp-content/uploads/2022/11/Afro-Fashion-Mag-scaled.jpg",
+        "https://blog.rz-codes.com/wp-content/uploads/2022/11/Pizza-Corner-Banner-1-scaled.jpg",
+        "https://blog.rz-codes.com/wp-content/uploads/2022/11/Century-Cinima-scaled.jpg",
+        "https://blog.rz-codes.com/wp-content/uploads/2022/11/Roll-up-Pizza-Corner-scaled.jpg",
+        "https://blog.rz-codes.com/wp-content/uploads/2022/11/Black-Salon-Banner-scaled.jpg"
+      ],
+      "_designsComment": "Rendered as a 3-column grid behind 5 animated blobs."
+    }
+  ],
+
+  "_sectionHeadersComment": "Section titles currently hardcoded in the homepage section components.",
+  "sections": {
+    "expertise": {
+      "title": "My Expertise"
+    },
+    "latestInsights": {
+      "title": "Latest Insights",
+      "description": "Thoughts, tutorials, and stories from the world of software development and technology",
+      "ctaLabel": "View All Posts",
+      "ctaHref": "/blog"
+    }
+  }
+}

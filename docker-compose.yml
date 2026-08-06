@@ -1,0 +1,30 @@
+# Local Postgres for development only.
+#
+# Host port is 55432, NOT 5432, deliberately: dandii is also Next + Postgres, so
+# 5432 is very likely already taken on this machine. `.env.example` matches this
+# port verbatim so copy-paste works.
+#
+# The healthcheck matters — `docker compose up -d` returns as soon as the
+# container starts, which is BEFORE Postgres accepts connections. Without it,
+# running `pnpm dev` immediately after gives a bare ECONNREFUSED.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: rzcodes
+      POSTGRES_PASSWORD: rzcodes
+      POSTGRES_DB: rzcodes
+    ports:
+      - '55432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U rzcodes -d rzcodes']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  pgdata:

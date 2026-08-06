@@ -1,0 +1,130 @@
+/*
+ * The Poppins @import MUST stay above the @tailwind directives.
+ *
+ * In the Gatsby source it sat below them, which worked because Gatsby's PostCSS
+ * pipeline tolerated it. Next 16 + Turbopack enforces the CSS spec: "@import
+ * rules must precede all rules aside from @charset and @layer". `@tailwind base`
+ * expands to hundreds of rules, so an @import after it is a hard build error.
+ *
+ * Follow-up worth considering: next/font/google self-hosts Poppins, which drops
+ * this render-blocking third-party request and removes the font-swap shift.
+ * Deferred for now because it changes font loading behaviour and the point of
+ * this stage is byte-for-byte parity with the Gatsby build.
+ */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Ported verbatim from rz-codes.com/src/styles/global.css.
+ * Do not "tidy" anything in this file — see the notes on `p` below and
+ * docs/CSS-CASCADE-ANALYSIS.md for why byte-level fidelity matters here.
+ */
+
+/* Theme CSS Variables */
+:root {
+  /* Light theme colors */
+  --color-primary: #dc2626;
+  --color-primary-hover: #b91c1c;
+  --color-secondary: #facc15;
+  --color-secondary-hover: #eab308;
+  --color-background: #f3f3f3;
+  --color-surface: #ffffff;
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #6b7280;
+  --color-border: #e5e7eb;
+  --color-shadow: rgba(0, 0, 0, 0.1);
+
+  /* Glow effect colors for hover animations */
+  --color-glow-yellow: #facc15;
+  --color-glow-yellow-rgb: 250, 204, 21;
+  --color-glow-orange: #fb923c;
+  --color-glow-orange-rgb: 251, 146, 60;
+  --color-glow-red: #dc2626;
+  --color-glow-red-rgb: 220, 38, 38;
+}
+
+/* Dark theme colors */
+.dark {
+  --color-primary: #ef4444;
+  --color-primary-hover: #f87171;
+  --color-secondary: #fde047;
+  --color-secondary-hover: #facc15;
+  --color-background: #1a1a1a;
+  --color-surface: #2d2d2d;
+  --color-text-primary: #f3f3f3;
+  --color-text-secondary: #d1d5db;
+  --color-border: #374151;
+  --color-shadow: rgba(255, 255, 255, 0.1);
+
+  /* Glow effect colors for hover animations (brighter in dark mode) */
+  --color-glow-yellow: #fbbf24;
+  --color-glow-yellow-rgb: 251, 191, 36;
+  --color-glow-orange: #f97316;
+  --color-glow-orange-rgb: 249, 115, 22;
+  --color-glow-red: #ef4444;
+  --color-glow-red-rgb: 239, 68, 68;
+}
+
+body {
+  font-family:
+    "Poppins", "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.object-cover {
+  object-fit: cover;
+}
+
+.backdrop-filter {
+  filter: brightness(0.4) blur(4px);
+}
+
+.hide-scroll-bar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scroll-bar::-webkit-scrollbar {
+  display: none;
+}
+
+h2.wp-block-heading {
+  font-size: 2.5rem;
+  line-height: 1.1;
+}
+
+/*
+ * INTENTIONAL. This makes every `text-lg md:text-xl` paragraph on the site
+ * render at 16px, which means the responsive paragraph scale is a no-op today.
+ * It looks like a bug and it is load-bearing for visual parity — removing it
+ * enlarges paragraph text on every page.
+ *
+ * It will also override @tailwindcss/typography's `prose` sizing once the About
+ * story becomes Lexical rich text. Revisit only after parity is signed off.
+ */
+p {
+  font-size: 1rem !important;
+}
+
+/* Theme transition utilities */
+.theme-transition {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/*
+ * NOTE: the `#menu-toggle:checked + #menu` CSS-only mobile menu rule from the
+ * Gatsby global.css is deliberately NOT ported. The Header now lives in a
+ * persistent App Router layout, so a checkbox-based menu stays open across
+ * client navigations. It becomes a useState menu that closes on pathname
+ * change. See the plan's "mobile menu must deviate from identical" section.
+ */

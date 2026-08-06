@@ -1,0 +1,64 @@
+[
+  {
+    "_comment": "Extracted from rz-codes.com/src/components/sections/ProjectsPageSection/FeaturedGISProjects.js. These two rows have fields projects.json does not (subtitle, longDescription, technologies, highlights, github, thesis, type, color) and render through a different, richer card. Seeded into the `projects` collection with featured=true, which reveals the featuredDetail group.",
+    "id": "locust-prediction",
+    "title": "AI-Powered Desert Locust Prediction System",
+    "subtitle": "Master's Thesis Project",
+    "description": "Deep learning model that predicts desert locust outbreaks using satellite imagery and environmental data, achieving 82.87% accuracy. Developed to protect food security for millions of farmers across East Africa by enabling early warning systems for one of agriculture's most devastating threats.",
+    "longDescription": "The Multi-Resolution Heterogeneous Vision Transformer (MRH-ViT) addresses the critical challenge of predicting desert locust presence by analyzing 59 types of environmental indicators from satellite imagery. During the 2020 outbreak—the worst in 25 years—locusts destroyed over 197,000 hectares of Ethiopian cropland, affecting 800,000 households and causing $8.5 billion in regional damage.\n\n• Processes multi-resolution satellite imagery (MODIS, Landsat, Sentinel-2) at three spatial scales\n• Analyzes vegetation indices, climate patterns, soil moisture, and wind conditions\n• Achieves 87.47% recall rate, identifying 9 out of 10 actual locust presence events\n• Reduces dependence on delayed crowdsourced reports with automated satellite monitoring\n• Compact 950K parameter model suitable for deployment in resource-constrained environments\n• Custom Python data extraction tool processes 18,871 observation points across Ethiopia",
+    "technologies": [
+      "PyTorch",
+      "Vision Transformers",
+      "Python",
+      "MODIS/Landsat/Sentinel-2",
+      "Deep Learning",
+      "Remote Sensing",
+      "TensorFlow",
+      "NumPy"
+    ],
+    "highlights": [
+      "MSc in Computer Science (Data and Web Engineering) thesis",
+      "82.87% accuracy, 6.4% improvement over previous best model",
+      "120+ hours of satellite data extraction and processing",
+      "Enables proactive intervention for 800K+ farming households",
+      "Open-source data extraction pipeline on GitHub",
+      "Supervised by Dr. Solomon Gizaw, Addis Ababa University"
+    ],
+    "github": "https://github.com/rabira-hierpa/LAMP",
+    "thesis": "https://blog.rz-codes.com/wp-content/uploads/2025/10/Final-MRH-ViT-Thesis-Print.pdf",
+    "demo": null,
+    "image": "https://blog.rz-codes.com/wp-content/uploads/2025/10/LAMP.png",
+    "type": "thesis",
+    "color": "primary"
+  },
+  {
+    "id": "16-cities",
+    "title": "16 African Cities Accessibility Analysis",
+    "subtitle": "World Resources Institute Research Project",
+    "description": "Comprehensive public transport accessibility analysis for 16 major African cities, providing data-driven insights to improve urban mobility and transportation planning. This project visualizes accessibility patterns and identifies underserved areas to support equitable transport development.",
+    "longDescription": "As part of my work with the World Resources Institute, I conducted an extensive accessibility analysis of public transport systems across 16 major African cities. This research project utilized advanced GIS methodologies and the Conveyal accessibility tool to:\n\n• Map public transport networks and coverage areas\n• Calculate travel time matrices for accessibility metrics\n• Identify transport deserts and underserved communities\n• Generate interactive visualizations for policy makers\n• Produce actionable recommendations for transport improvement\n• Create ArcGIS web apps for stakeholder engagement",
+    "technologies": [
+      "Conveyal",
+      "ArcGIS Pro",
+      "ArcGIS Online",
+      "React",
+      "Mapbox",
+      "Python",
+      "GTFS",
+      "R"
+    ],
+    "highlights": [
+      "16 cities across Africa analyzed",
+      "Comprehensive accessibility metrics calculated",
+      "Interactive web application for data exploration",
+      "Research papers and WRI technical notes published",
+      "Collaboration with transport authorities and TUMI",
+      "Data-driven policy recommendations"
+    ],
+    "github": null,
+    "demo": "https://16cities.netlify.app/",
+    "image": "https://blog.rz-codes.com/wp-content/uploads/2025/10/16-cities-thumbnail.png",
+    "type": "research",
+    "color": "secondary"
+  }
+]

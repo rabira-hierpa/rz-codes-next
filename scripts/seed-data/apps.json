@@ -1,0 +1,206 @@
+[
+  {
+    "title": "Dandii",
+    "image": "https://blog.rz-codes.com/wp-content/uploads/2026/07/Menged.png",
+    "description": "Dandii is a trip planning app that allows you to find the best routes and destinations for your trip using Public Transport in Addis Ababa.",
+    "link": "https://github.com/rabira-hierpa/dandii",
+    "demo": "https://www.dandii.app/",
+    "tags": ["Next.js", "Tailwindcss", "PostgreSQL", "Prisma"],
+    "appType": "location"
+  },
+  {
+    "title": "TiedTheKnot",
+    "image": "https://blog.rz-codes.com/wp-content/uploads/2026/07/TiedTheKnot.png",
+    "description": "TiedTheKnot A modern wedding planning platform that helps couples and planners organize every aspect of the big day, from event details and guest management to vendor coordination and scheduling, all in one place",
+    "link": "https://github.com/rabira-hierpa/tiedtheknot",
+    "demo": "https://tiedtheknot.cloud/",
+    "tags": ["Next.js", "Tailwindcss", "Telegram Bot", "PostgreSQL", "Prisma"],
+    "appType": "web"
+  },
+  {
+    "title": "SoundSite",
+    "image": "https://blog.rz-codes.com/wp-content/uploads/2022/11/soundsite.png",
+    "description": "SoundSite leverages 3D acoustic modeling to predict noise levels from your project and assess the impact on nearby communities.  Make changes to your plans and see the impact on noise levels in real time, eliminating the need for time-consuming re-modeling by acoustic consultants.  SoundSite saves you time and money, while ensuring your project stays on schedule and within budget.",
+    "link": "",
+    "demo": "https://www.soundsite.io/",
+    "tags": ["React", "Material UI", "Firebase", "Mapbox"],
+    "appType": "location"
+  },
+  {
+    "title": "SoundSurfer",
+    "image": "https://blog.rz-codes.com/wp-content/uploads/2024/03/Screenshot-2024-03-28-at-4.50.55-in-the-afternoon.png",
+    "description": "SoundSurfer is an easy-to-use sound calculation tool that empowers consultants to create complex models without the need for spreadsheets. With SoundSurfer, you can drag and drop elements, connect them, and add notes and images to build a clear and comprehensive model.  SoundSurfer is built by consultants for consultants, so you can be sure it has the features you need to get the job done.",
+    "link": "",
+    "demo": "https://www.soundsurfer.io/",
+    "tags": ["React", "Material UI", "Firebase", "Mapbox"],
+    "appType": "location"
+  },
+  {
+    "title": "Cleos",
+    "image": "https://blog.rz-codes.com/wp-content/uploads/2024/03/Screenshot_2024-03-28_at_4.52.30_in_the_afternoon-transformed.png",
+    "description": "Cleos Welt offers digital pet insurance plans that provide coverage for preventative care, accidents, and surgeries, giving pet owners peace of mind.  Their plans are designed for both dogs and cats, and Cleos Welt partners with other animal-related businesses to provide a well-rounded pet care experience.",
+    "link": "",
+    "demo": "https://www.cleos.de/",
+    "tags": ["Ruby on Rails", "Tailwindcss", "Stimilus", "Postgres"],
+    "appType": "web"
+  },
+  {
+    "title": "Fatch",
+    "image": "https://blog.rz-codes.com/wp-content/uploads/2024/03/Screenshot-2024-03-28-at-4.52.14-in-the-afternoon.png",
+    "description": "Fatch allows you to connect with experts you need for your business, from marketing to design to development.Fatch use AI and knows what you need before you lack it. Fatch's platform makes it easy to find the right expert for your project, and their secure payment system ensures that you only pay for work that meets your standards.  Fatch is the perfect solution for businesses looking to grow and succeed.",
+    "link": "",
+    "demo": "https://staging.fatch.eu/",
+    "tags": [
+      "Ruby on Rails",
+      "Tailwindcss",
+      "Stimilus",
+      "Postgres",
+      "Archived"
+    ],
+    "appType": "web",
+    "discontinued": true
+  },
+  {
+    "title": "KS/Aux",
+    "image": "https://blog.rz-codes.com/wp-content/uploads/2024/03/Screenshot-2024-03-28-at-3.24.58-in-the-afternoon.png",
+    "description": " KS/AUXILIA offers a variety of legal insurance plans to give you the peace of mind you deserve. Whether you need help with a traffic accident, a contract dispute, or any other legal matter, KS/AUXILIA will be there to protect your rights. With our comprehensive coverage and experienced team of lawyers, you can rest assured that you're in good hands.",
+    "link": "",
+    "demo": "https://services.ks-axulia.de",
+    "tags": ["Ruby on Rails 7", "Tailwindcss", "GTag", "Archived"],
+    "appType": "web",
+    "discontinued": true
+  },
+  {
+    "title": "MarketPros",
+    "image": "https://blog.rz-codes.com/wp-content/uploads/2022/11/marketpros.png",
+    "description": "Each Marketpros Agent has been thoroughly screened via local references from recently closed deals and a secure background check. Marketpros Agents don't pay for your business, they've earned it!",
+    "link": "",
+    "demo": "https://www.marketpros.com/",
+    "tags": ["React", "Material UI", "Redux", "Azure Devops", "MySQL", ".Net"],
+    "appType": "location"
+  },
+  {
+    "title": "RubberDuck",
+    "image": "https://blog.rz-codes.com/wp-content/uploads/2022/11/rubberduck.png",
+    "description": "Rubberduck is your partner when it comes to tires. It handle everything from wheel changes and new tires to tire storage. And for those of you who don't want to bother with the hassle of tires, we offer tire rental. This means that you pay a fixed monthly amount, and in return you get rid of the hassle of your tires.We will take care of it.",
+    "demo": "https://www.rubberduck.dk/",
+    "link": "",
+    "tags": ["React", "Material UI", "Redux", "Azure Devops", "MySQL", ".Net"],
+    "appType": "web"
+  },
+  {
+    "title": "Presence Browser",
+    "image": "https://blog.rz-codes.com/wp-content/uploads/2022/11/presence-browser.png",
+    "description": "A decentralized browser overlay to experience the web like never before",
+    "link": "https://presencebrowser.com",
+    "demo": "https://www.youtube.com/watch?v=yxEJlJ8ViG0",
+    "tags": ["PERN", "AWS", "AntD", "React", "Redux", "Postgres", "NestJS"],
+    "appType": "web"
+  },
+  {
+    "title": "Bridger.Live",
+    "image": "https://blog.rz-codes.com/wp-content/uploads/2023/02/bridger-live.png",
+    "description": "Bridger.live challenge brings together individuals and teams to compete while creating bridges between content on the web.",
+    "link": "https://bridger.live",
+    "demo": "https://www.youtube.com/watch?v=yxEJlJ8ViG0",
+    "tags": [
+      "PERN",
+      "AWS",
+      "AntD",
+      "React",
+      "Redux",
+      "Postgres",
+      "NestJS",
+      "Archived"
+    ],
+    "appType": "web",
+    "discontinued": true
+  },
+  {
+    "title": "Vere Italie",
+    "image": "https://blog.rz-codes.com/wp-content/uploads/2024/03/Screenshot_2024-03-29_at_10.56.14_in_the_morning-transformed.png",
+    "description": "Developed a restaurant management system both for the Client and for the restaurant owner.It has features like multiple table reservations, Opening hours report, Meal scheduling and so on.",
+    "link": "",
+    "demo": "https://vereitalie.it/",
+    "tags": ["MERN", "React", "Antd", "Loopback"],
+    "appType": "location"
+  },
+  {
+    "title": "Addis Tourist Guide",
+    "image": "https://blog.rz-codes.com/wp-content/uploads/2022/11/addis-tourist-guid.png",
+    "description": "Tourist guid app for foreigners who want to explore the culture and heritage of the long lived capital city of Africa - Addis Ababa. Features include navigation,location bookmark, searching for hotels, current location guid and attraction site locator",
+    "link": "https://github.com/rabira-hierpa/addis-tourist-map",
+    "demo": "",
+    "tags": ["React", "Express", "MongoDB", "Archived"],
+    "appType": "location",
+    "discontinued": true
+  },
+  {
+    "title": "Tenant Management System",
+    "image": "https://blog.rz-codes.com/wp-content/uploads/2022/11/tenant-dashboard.png",
+    "description": "All In One Tenant management solution with built in support with incident and invoice management.Features include role-based UI, Incident Reporting, and Invoice Management",
+    "link": "https://github.com/YehualashetGit/tenant-management-system",
+    "demo": "https://www.youtube.com/watch?v=ZSMgqPOw5dw",
+    "tags": [
+      "PERN",
+      "AWS",
+      "AntD",
+      "React",
+      "Redux",
+      "Postgres",
+      "NestJS",
+      "Archived"
+    ],
+    "appType": "web",
+    "discontinued": true
+  },
+  {
+    "title": "Project watchdog",
+    "image": "https://blog.rz-codes.com/wp-content/uploads/2022/11/project-watchdog-thumbnail.jpg",
+    "description": "A project management system for the Addis Ababa University community with features including project progress,milestone and task classification,file sharing,chat,project archive and many more.",
+    "link": "https://github.com/rabira-hierpa/project-watchdog/",
+    "demo": "https://youtu.be/kAUCX6LbpnY",
+    "tags": ["React", "MDBootstrap", "Express", "MongoDB"],
+    "appType": "web"
+  },
+  {
+    "title": "Ethiopian E-Visa App",
+    "image": "https://blog.rz-codes.com/wp-content/uploads/2022/11/evisa-logo.png",
+    "description": "Mobile app for the Ethiopian e-VISA website that I have developed while I was an Intern at Ethiopian Airlines (2017)",
+    "link": "https://www.evisa.gov.et",
+    "demo": "https://youtu.be/ivLMRdg-EJc",
+    "tags": ["Xamarin", "C#", ".NET", "MobileApp", "Archived"],
+    "appType": "web",
+    "discontinued": true
+  },
+  {
+    "title": "CS Notify",
+    "image": "https://blog.rz-codes.com/wp-content/uploads/2022/11/cs-notify-logo.png",
+    "description": "Notification system for the department of Computer Science. Has features like notice board and chatroom.",
+    "link": "https://github.com/rabira-hierpa/aau_notify",
+    "demo": "",
+    "tags": ["Android Native", "Java", "PHP", "Bootstrap", "Archived"],
+    "appType": "web",
+    "discontinued": true
+  },
+  {
+    "title": "Mesobe Hasab",
+    "image": "https://blog.rz-codes.com/wp-content/uploads/2022/11/mesobe-hasab-logo.png",
+    "description": "A collection of Amharic Quotes from different sources.Made with flutter",
+    "link": "https://github.com/rabira-hierpa/mesobe_hasab",
+    "demo": "",
+    "tags": ["Flutter", "Firebase", "GoogleAuth", "Archived"],
+    "appType": "web",
+    "discontinued": true
+  },
+  {
+    "title": "Design Rz",
+    "image": "https://blog.rz-codes.com/wp-content/uploads/2022/11/design-rz.png",
+    "description": "A Flutter mobile app for the Graphics Design Course I took at Berehana Selam. It includes all the designs I made using the Adobe Suite(Photoshop, Illustrator and InDesign)",
+    "link": "https://github.com/rabira-hierpa/design_rz",
+    "demo": "",
+    "tags": ["Flutter", "ImageGallery", "Archived"],
+    "appType": "web",
+    "discontinued": true
+  }
+]
