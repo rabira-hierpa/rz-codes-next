@@ -1,5 +1,6 @@
 import React from 'react'
 import Link from 'next/link'
+import { ContactForm } from '@/components/sections/AboutSection/ContactForm'
 
 const quickLinks = [
   { path: '/', label: 'Home' },
@@ -75,31 +76,13 @@ function NavColumn({
   )
 }
 
-/**
- * Footer chrome without ContactForm for now — the form ports with the about
- * page / contactSection global. Contact CTA links to mailto until then.
- */
 export function Footer() {
   const year = new Date().getFullYear()
 
   return (
     <footer className="text-text-light dark:text-text-dark transition-colors duration-300">
-      <div className="bg-surface-light dark:bg-surface-dark border-b border-gray-200 dark:border-gray-700">
-        <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12 py-12 text-center space-y-4">
-          <h2 className="text-2xl md:text-3xl font-bold text-primary-600 dark:text-primary-400">
-            Let&apos;s work together
-          </h2>
-          <p className="text-gray-600 dark:text-gray-400 max-w-xl mx-auto">
-            Have a project in mind? Reach out — ContactForm lands here when the contactSection
-            global is wired.
-          </p>
-          <a
-            href="mailto:rzcodes.biz@gmail.com"
-            className="inline-flex items-center px-6 py-3 rounded-lg bg-gradient-to-r from-primary-600 to-secondary-600 text-white font-semibold hover:opacity-90 transition-opacity"
-          >
-            rzcodes.biz@gmail.com
-          </a>
-        </div>
+      <div className="bg-surface-light dark:bg-surface-dark">
+        <ContactForm />
       </div>
 
       <div className="bg-gradient-to-b from-surface-light to-background-light dark:from-surface-dark dark:to-background-dark border-t border-gray-200 dark:border-gray-700">
