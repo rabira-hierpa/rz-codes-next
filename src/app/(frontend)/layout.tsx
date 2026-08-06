@@ -3,6 +3,10 @@ import React from 'react'
 
 import '../../styles/globals.css'
 import '../../styles/legacy.css'
+import { ThemeProvider } from '@/components/theme/ThemeProvider'
+import { ThemeToggle } from '@/components/theme/ThemeToggle'
+import { Header } from '@/components/layout/Header'
+import { Footer } from '@/components/layout/Footer'
 
 export const metadata: Metadata = {
   title: 'Rz Codes',
@@ -17,9 +21,6 @@ export const metadata: Metadata = {
  * mounted, which avoided a wrong-theme flash by showing a blank frame instead.
  * This does the same job without the blank frame: the class is on <html> before
  * the browser paints anything.
- *
- * Deliberately inline and blocking. Moving it to an external file or deferring
- * it reintroduces the flash.
  */
 const themeScript = `
 (function () {
@@ -40,15 +41,16 @@ export default function FrontendLayout({ children }: { children: React.ReactNode
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
-        {/*
-          TODO(port): Header, Footer (which renders ContactForm on every route)
-          and ThemeToggle land here during the component port. Keeping the
-          layout minimal until then so the app boots and the styles can be
-          diffed against the Gatsby build.
-        */}
-        <div className="min-h-screen bg-background-light dark:bg-background-dark transition-colors duration-300 flex flex-col">
-          <main className="flex-1 w-full">{children}</main>
-        </div>
+        <ThemeProvider>
+          <div className="min-h-screen bg-background-light dark:bg-background-dark transition-colors duration-300 flex flex-col">
+            <Header />
+            <main className="flex-1 w-full" style={{ padding: '0 1.0875rem 1.45rem' }}>
+              {children}
+            </main>
+            <Footer />
+            <ThemeToggle />
+          </div>
+        </ThemeProvider>
       </body>
     </html>
   )
