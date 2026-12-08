@@ -28,7 +28,7 @@
     "seed": "cross-env NODE_OPTIONS=--no-deprecation tsx scripts/seed.ts",
     "export:content": "cross-env NODE_OPTIONS=--no-deprecation tsx scripts/export-content.ts",
     "build:legacy-css": "tsx scripts/build-legacy-css.ts",
-    "db:up": "docker compose up -d",
+    "db:up": "docker compose up -d --wait",
     "db:reset": "docker compose down -v && docker compose up -d && tsx scripts/wait-for-db.ts && bun run migrate && bun run seed",
     "lint": "cross-env NODE_OPTIONS=--no-deprecation eslint .",
     "test": "bun run test:int && bun run test:e2e",
