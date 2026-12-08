@@ -7,7 +7,7 @@
   "packageManager": "bun@1.1.36",
   "_packageManager": "bun — bun.lockb is the one committed lockfile. Do not add package-lock.json or pnpm-lock.yaml; the old Gatsby repo carried two lockfiles and Vercel's manager detection became a coin flip.",
   "engines": {
-    "node": ">=20.9.0"
+    "node": ">=22.14.0"
   },
   "scripts": {
     "setup": "tsx scripts/setup.ts",
