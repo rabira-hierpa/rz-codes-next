@@ -1,0 +1,32 @@
+/*
+ * Landing page motion.
+ *
+ * Progressive enhancement only: content is never hidden waiting for JavaScript
+ * or for an IntersectionObserver. Browsers without scroll-driven animations,
+ * and anyone with prefers-reduced-motion: reduce, simply see everything at rest.
+ * (legacy.css also carries a global reduced-motion kill switch.)
+ *
+ * Screen only: a printed page has no scroll position, so a view() timeline
+ * could leave below-the-fold cards stuck at opacity 0 on paper.
+ */
+@keyframes lp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .lp-reveal {
+      animation: lp-rise linear both;
+      /* must follow the shorthand, which resets the timeline */
+      animation-timeline: view();
+      animation-range: entry 5% cover 22%;
+    }
+  }
+}

@@ -5,8 +5,7 @@ import { AboutHero } from '@/components/sections/AboutSection/AboutHero'
 import { AboutStory } from '@/components/sections/AboutSection/AboutStory'
 import { CompanyShowcase } from '@/components/sections/AboutSection/CompanyShowcase'
 
-export const dynamic = 'force-static'
-export const revalidate = 3600
+export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: 'About Me',

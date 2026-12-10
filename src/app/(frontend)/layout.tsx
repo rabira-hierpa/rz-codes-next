@@ -7,6 +7,7 @@ import { ThemeProvider } from '@/components/theme/ThemeProvider'
 import { ThemeToggle } from '@/components/theme/ThemeToggle'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
+import { geistMono, geistSans } from '@/lib/fonts'
 
 export const metadata: Metadata = {
   title: 'Rz Codes',
@@ -36,15 +37,32 @@ const themeScript = `
 
 export default function FrontendLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    // data-scroll-behavior: Next 16 only suspends smooth scrolling during route
+    // changes when this is set, so in-page anchors glide but navigations jump.
+    // motion-reduce:scroll-auto overrides the unconditional `html { scroll-behavior:
+    // smooth }` in legacy.css (a class beats a type selector). scroll-pt-20 keeps
+    // anchor targets and focused elements clear of the sticky header (h-16), and
+    // scroll-pb-24 clear of the fixed theme toggle (WCAG 2.4.11).
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable} scroll-smooth scroll-pb-24 scroll-pt-20 motion-reduce:scroll-auto`}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
         <ThemeProvider>
           <div className="min-h-screen bg-background-light dark:bg-background-dark transition-colors duration-300 flex flex-col">
+            <a
+              href="#main"
+              className="sr-only font-geist focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-neutral-900 focus:shadow-lg"
+            >
+              Skip to content
+            </a>
             <Header />
-            <main className="flex-1 w-full" style={{ padding: '0 1.0875rem 1.45rem' }}>
+            <main id="main" className="flex-1 w-full" style={{ padding: '0 1.0875rem 1.45rem' }}>
               {children}
             </main>
             <Footer />

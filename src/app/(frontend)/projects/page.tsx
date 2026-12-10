@@ -6,8 +6,7 @@ import type { FeaturedGISProject } from '@/components/sections/ProjectsPageSecti
 import { AllGISProjects } from '@/components/sections/ProjectsPageSection/AllGISProjects'
 import type { AllGISProject } from '@/components/sections/ProjectsPageSection/AllGISProjects'
 
-export const dynamic = 'force-static'
-export const revalidate = 3600
+export const dynamic = 'force-dynamic'
 
 export default async function ProjectsPage() {
   const payload = await getPayload({ config })
