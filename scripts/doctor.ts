@@ -52,7 +52,11 @@ if (Number.isNaN(major)) {
 const envPath = path.join(root, '.env')
 const envExamplePath = path.join(root, '.env.example')
 
-if (!existsSync(envPath)) {
+// CI and hosts inject variables directly, so a missing .env is only a problem
+// when the required ones aren't already in the environment.
+const injected = Boolean(process.env.PAYLOAD_SECRET && process.env.DATABASE_URI)
+
+if (!existsSync(envPath) && !injected) {
   if (existsSync(envExamplePath)) {
     copyFileSync(envExamplePath, envPath)
     warn('.env was missing — copied from .env.example. Fill in PAYLOAD_SECRET and re-run.')
@@ -71,6 +75,10 @@ if (existsSync(envPath)) {
     const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/)
     if (m) env[m[1]] = m[2].replace(/^["']|["']$/g, '')
   }
+}
+// Real environment variables win over .env, as they do with dotenv.
+for (const [key, value] of Object.entries(process.env)) {
+  if (value !== undefined) env[key] = value
 }
 
 // --- 3. Required variables --------------------------------------------------

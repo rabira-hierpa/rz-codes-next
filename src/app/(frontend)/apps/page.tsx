@@ -4,8 +4,7 @@ import { AppsHero } from '@/components/sections/AppsSection/AppsHero'
 import { AppsPageClient } from '@/components/sections/AppsSection/AppsPageClient'
 import type { AppsPageApp } from '@/components/sections/AppsSection/AppsPageClient'
 
-export const dynamic = 'force-static'
-export const revalidate = 3600
+export const dynamic = 'force-dynamic'
 
 export default async function AppsPage() {
   const payload = await getPayload({ config })

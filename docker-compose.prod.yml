@@ -1,0 +1,77 @@
+# Production Docker Compose stack for Hostinger VPS (Coolify / Dokploy / SSH).
+#
+# Usage (Coolify / Dokploy):
+#   Point the Docker Compose resource to this file, attach your domain
+#   (e.g. https://www.rz-codes.com and https://rzcodes.com -> app:3000),
+#   and set the required environment variables in the panel UI.
+#
+# Usage (direct SSH):
+#   docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build
+#
+# First-time seed (optional, runs scripts/seed.ts once against production Postgres):
+#   docker compose -f docker-compose.prod.yml --env-file .env.production --profile tools run --rm seed
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://www.rz-codes.com}
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOSTNAME: 0.0.0.0
+      DATABASE_URI: postgres://${POSTGRES_USER:-rzcodes}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}@postgres:5432/${POSTGRES_DB:-rzcodes}
+      PAYLOAD_SECRET: ${PAYLOAD_SECRET:?PAYLOAD_SECRET is required}
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://www.rz-codes.com}
+      REVALIDATE_SECRET: ${REVALIDATE_SECRET:-}
+      WPGRAPHQL_URL: ${WPGRAPHQL_URL:-}
+      GA_TRACKING_ID: ${GA_TRACKING_ID:-}
+      BLOB_READ_WRITE_TOKEN: ${BLOB_READ_WRITE_TOKEN:-}
+    expose:
+      - '3000'
+    volumes:
+      - media:/app/media
+
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-rzcodes}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+      POSTGRES_DB: ${POSTGRES_DB:-rzcodes}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-rzcodes} -d ${POSTGRES_DB:-rzcodes}']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # One-off seeder for initial VPS setup (not started during normal deploys).
+  seed:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: builder
+    profiles:
+      - tools
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      DATABASE_URI: postgres://${POSTGRES_USER:-rzcodes}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}@postgres:5432/${POSTGRES_DB:-rzcodes}
+      PAYLOAD_SECRET: ${PAYLOAD_SECRET:?PAYLOAD_SECRET is required}
+      SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:-admin@rz-codes.com}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:?SEED_ADMIN_PASSWORD is required for seeding}
+    command: ['bun', 'run', 'seed']
+
+volumes:
+  pgdata:
+  media:
