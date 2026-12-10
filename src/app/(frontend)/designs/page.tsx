@@ -4,8 +4,7 @@ import config from '@payload-config'
 import { DesignsHero } from '@/components/sections/DesignsSection/DesignsHero'
 import { DesignsPageClient } from '@/components/sections/DesignsSection/DesignsPageClient'
 
-export const dynamic = 'force-static'
-export const revalidate = 3600
+export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: 'Graphic Designs | Portfolio Showcase',

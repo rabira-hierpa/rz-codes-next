@@ -1,25 +1,73 @@
-import { Hero } from '@/components/sections/Hero/Hero'
-import { ExpertiseSection } from '@/components/sections/ExpertiseSection/ExpertiseSection'
-import { FeaturedProjectsSection } from '@/components/sections/FeaturedProjectsSection/FeaturedProjectsSection'
-import { LatestInsightsSection } from '@/components/sections/LatestInsightsSection/LatestInsightsSection'
-import { GISProjectsSection } from '@/components/sections/GISProjectsSection/GISProjectsSection'
-import { GraphicsDesignsSection } from '@/components/sections/GraphicsDesignsSection/GraphicsDesignsSection'
-import { getHomePageData } from '@/lib/home-data'
+import type { Metadata } from 'next'
+import React from 'react'
 
-export const dynamic = 'force-static'
-export const revalidate = 3600
+import '@/components/landing/landing.css'
+import { Experience } from '@/components/landing/Experience'
+import { Hero } from '@/components/landing/Hero'
+import { ProofStrip } from '@/components/landing/ProofStrip'
+import { SelectedWork } from '@/components/landing/SelectedWork'
+import { Skills } from '@/components/landing/Skills'
+import { CONTACT, SITE_URL, experience, hero, meta } from '@/content/landing'
+import { getLandingLogos } from '@/lib/landing-data'
+
+export const dynamic = 'force-dynamic'
+
+export const metadata: Metadata = {
+  title: meta.title,
+  description: meta.description,
+  openGraph: {
+    type: 'profile',
+    title: meta.title,
+    description: meta.description,
+    url: SITE_URL,
+    siteName: 'Rz Codes',
+  },
+  twitter: {
+    card: 'summary',
+    title: meta.title,
+    description: meta.description,
+  },
+}
+
+/** schema.org Person, so search engines can tie the profiles and the role together. */
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: hero.name,
+  jobTitle: hero.role,
+  url: SITE_URL,
+  sameAs: [CONTACT.linkedin, CONTACT.github, CONTACT.twitter, CONTACT.youtube],
+  alumniOf: { '@type': 'CollegeOrUniversity', name: experience.education.org },
+  knowsAbout: [
+    'TypeScript',
+    'React',
+    'Next.js',
+    'Node.js',
+    'PostgreSQL',
+    'Mapbox',
+    'Deck.gl',
+    'Kepler.gl',
+    'Web mapping',
+    'ArcGIS',
+    'Python',
+  ],
+  address: { '@type': 'PostalAddress', addressLocality: 'Abu Dhabi', addressCountry: 'AE' },
+}
 
 export default async function HomePage() {
-  const data = await getHomePageData()
+  const logos = await getLandingLogos()
 
   return (
-    <div>
-      <Hero {...data.hero} />
-      <ExpertiseSection title={data.expertise.title} items={data.expertise.items} />
-      <FeaturedProjectsSection apps={data.apps} />
-      <LatestInsightsSection {...data.latestInsights} />
-      <GISProjectsSection projects={data.projects} />
-      <GraphicsDesignsSection designs={data.designs} />
+    <div className="font-geist text-neutral-900 dark:text-neutral-100">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, '\\u003c') }}
+      />
+      <Hero />
+      <ProofStrip logos={logos} />
+      <SelectedWork />
+      <Skills />
+      <Experience />
     </div>
   )
 }

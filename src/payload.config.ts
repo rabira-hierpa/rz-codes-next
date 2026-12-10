@@ -14,6 +14,7 @@ import { Designs } from './collections/Designs'
 import { Companies } from './collections/Companies'
 import { WorkExperience } from './collections/WorkExperience'
 import { Expertise } from './collections/Expertise'
+import { migrations } from './migrations'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -80,6 +81,7 @@ export default buildConfig({
      * with a production schema that no migration file describes.
      */
     push: process.env.NODE_ENV === 'development',
+    prodMigrations: migrations,
   }),
 
   sharp,

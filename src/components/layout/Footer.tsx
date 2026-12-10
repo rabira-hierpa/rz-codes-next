@@ -4,7 +4,8 @@ import { ContactForm } from '@/components/sections/AboutSection/ContactForm'
 
 const quickLinks = [
   { path: '/', label: 'Home' },
-  { path: '/blog', label: 'Blog' },
+  // The blog lives on its own WordPress host; there is no /blog route in this app.
+  { path: 'https://blog.rz-codes.com', label: 'Blog' },
   { path: '/projects', label: 'Projects' },
   { path: '/apps', label: 'Apps' },
 ]
@@ -168,7 +169,7 @@ export function Footer() {
                 </a>
                 <span className="text-gray-300 dark:text-gray-700">|</span>
                 <Link
-                  href="/blog"
+                  href="https://blog.rz-codes.com"
                   className="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
                 >
                   Blog
