@@ -14,6 +14,7 @@ import { Designs } from './collections/Designs'
 import { Companies } from './collections/Companies'
 import { WorkExperience } from './collections/WorkExperience'
 import { Expertise } from './collections/Expertise'
+import { GitHubRepos } from './collections/GitHubRepos'
 import { migrations } from './migrations'
 
 const filename = fileURLToPath(import.meta.url)
@@ -55,7 +56,7 @@ export default buildConfig({
    *   siteSettings, navigation, contactSection, homePage, aboutPage,
    *   journeyPage, projectsPage, appsPage, designsPage, notFoundPage
    */
-  collections: [Apps, Projects, Designs, Companies, WorkExperience, Expertise, Media, Users],
+  collections: [Apps, Projects, Designs, Companies, WorkExperience, Expertise, GitHubRepos, Media, Users],
   globals: [],
 
   editor: lexicalEditor(),
