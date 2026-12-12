@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { getPayload } from 'payload'
 import config from '@payload-config'
 import { ProjectsHero } from '@/components/sections/ProjectsPageSection/ProjectsHero'
@@ -5,8 +6,18 @@ import { FeaturedGISProjects } from '@/components/sections/ProjectsPageSection/F
 import type { FeaturedGISProject } from '@/components/sections/ProjectsPageSection/FeaturedGISProjects'
 import { AllGISProjects } from '@/components/sections/ProjectsPageSection/AllGISProjects'
 import type { AllGISProject } from '@/components/sections/ProjectsPageSection/AllGISProjects'
+import { JsonLd } from '@/components/seo/JsonLd'
+import { pageMetadata } from '@/lib/seo'
+import { breadcrumbs } from '@/lib/structured-data'
 
 export const dynamic = 'force-dynamic'
+
+export const metadata: Metadata = pageMetadata({
+  title: 'GIS and Web Mapping Projects by Rabra Hierpa | Rz Codes',
+  description:
+    'Web mapping, GIS and spatial data projects by Rabra Hierpa: transit accessibility across African cities, machine learning research and map apps.',
+  path: '/projects',
+})
 
 export default async function ProjectsPage() {
   const payload = await getPayload({ config })
@@ -64,6 +75,7 @@ export default async function ProjectsPage() {
 
   return (
     <div className="min-h-screen">
+      <JsonLd data={breadcrumbs('Projects', '/projects')} />
       <ProjectsHero />
       <FeaturedGISProjects featured={featured} />
       <AllGISProjects projects={projects} />

@@ -85,6 +85,8 @@ export function AppsPageClient({ apps }: AppsPageClientProps) {
           </div>
         </div>
 
+        <h2 className="sr-only">App list</h2>
+
         {/* Apps Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredApps.map((app, index) => (

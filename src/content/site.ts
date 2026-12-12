@@ -6,7 +6,8 @@
  * ride along in their bundles.
  */
 
-export const SITE_URL = 'https://www.rz-codes.com'
+/** The canonical origin. Every canonical, sitemap and social URL is built from it. */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://rzcodes.com').replace(/\/+$/, '')
 
 export const CONTACT = {
   email: 'rzcodesbiz@gmail.com',

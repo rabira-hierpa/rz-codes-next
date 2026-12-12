@@ -2,9 +2,11 @@
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react'
 import { DesignModal } from './DesignModal'
+import { ShareMenu } from '@/components/common/ShareMenu'
 import { designCategoryOrder, getDesignCategory } from '@/lib/design-categories'
 
 export type DesignsPageDesign = {
+  id: string
   imageUrl: string
   title?: string
   category?: string
@@ -12,10 +14,19 @@ export type DesignsPageDesign = {
 
 export type DesignsPageClientProps = {
   designs: DesignsPageDesign[]
+  /** From ?design=, so a shared link opens straight on that design. */
+  initialDesignId?: string
 }
 
-export function DesignsPageClient({ designs }: DesignsPageClientProps) {
-  const [selectedIndex, setSelectedIndex] = useState<number | null>(null)
+const designPath = (design: DesignsPageDesign) => `/designs?design=${design.id}`
+const shareText = (design: DesignsPageDesign) =>
+  `${design.title || 'A design'} by Rabra Hierpa (Rz Codes)`
+
+export function DesignsPageClient({ designs, initialDesignId }: DesignsPageClientProps) {
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(() => {
+    const index = designs.findIndex((d) => d.id === initialDesignId)
+    return index === -1 ? null : index
+  })
 
   const selectedDesign = selectedIndex !== null ? designs[selectedIndex] : null
 
@@ -64,27 +75,6 @@ export function DesignsPageClient({ designs }: DesignsPageClientProps) {
       document.body.style.overflow = 'unset'
     }
   }, [selectedIndex])
-
-  const copyToClipboard = (url: string) => {
-    void navigator.clipboard.writeText(url)
-    alert('Link copied to clipboard!')
-  }
-
-  const handleShare = async (url: string, index: number) => {
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: 'Check out this design by Rz Codes',
-          text: `Amazing design work by Rabra Hierpa - Design ${index + 1}`,
-          url,
-        })
-      } catch {
-        copyToClipboard(url)
-      }
-    } else {
-      copyToClipboard(url)
-    }
-  }
 
   const handleDownload = (url: string, index: number) => {
     const link = document.createElement('a')
@@ -164,15 +154,11 @@ export function DesignsPageClient({ designs }: DesignsPageClientProps) {
                           <button className="px-3 py-1 bg-white/20 backdrop-blur-sm text-white rounded-md text-sm hover:bg-white/30 transition-colors">
                             View
                           </button>
-                          <button
-                            onClick={(e) => {
-                              e.stopPropagation()
-                              void handleShare(design.imageUrl, index)
-                            }}
+                          <ShareMenu
+                            path={designPath(design)}
+                            text={shareText(design)}
                             className="px-3 py-1 bg-white/20 backdrop-blur-sm text-white rounded-md text-sm hover:bg-white/30 transition-colors"
-                          >
-                            Share
-                          </button>
+                          />
                         </div>
                       </div>
                     </div>
@@ -197,7 +183,8 @@ export function DesignsPageClient({ designs }: DesignsPageClientProps) {
           onClose={closeModal}
           onNext={navigateNext}
           onPrevious={navigatePrevious}
-          onShare={() => void handleShare(selectedDesign.imageUrl, selectedIndex)}
+          sharePath={designPath(selectedDesign)}
+          shareText={shareText(selectedDesign)}
           onDownload={() => handleDownload(selectedDesign.imageUrl, selectedIndex)}
         />
       )}
