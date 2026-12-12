@@ -1,4 +1,5 @@
 import React from 'react'
+import { yearsOfExperience } from '@/lib/experience'
 
 export type WorkExperienceRole = {
   role: string
@@ -26,7 +27,7 @@ export function WorkExperience({ roles }: WorkExperienceProps) {
           Professional Journey
         </h2>
         <p className="text-center text-gray-600 dark:text-gray-400 mb-16 text-lg">
-          7+ years of building innovative solutions across continents
+          {yearsOfExperience()}+ years of building innovative solutions across continents
         </p>
 
         {/* Timeline */}

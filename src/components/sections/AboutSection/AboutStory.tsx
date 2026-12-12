@@ -1,4 +1,5 @@
 import React from 'react'
+import { yearsOfExperience } from '@/lib/experience'
 
 export type AboutStoryProps = {
   title?: string
@@ -29,7 +30,7 @@ export function AboutStory({
             </span>{' '}
             with over{' '}
             <span className="font-semibold text-secondary-600 dark:text-secondary-400">
-              7+ years
+              {yearsOfExperience()}+ years
             </span>{' '}
             of robust experience in Front-end Development, Back-end Development,
             and GIS expertise. My journey has been defined by a demonstrated
