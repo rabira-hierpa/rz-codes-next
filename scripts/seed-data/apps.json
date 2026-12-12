@@ -202,5 +202,34 @@
     "tags": ["Flutter", "ImageGallery", "Archived"],
     "appType": "web",
     "discontinued": true
+  },
+  {
+    "title": "Nightshift",
+    "image": "https://blog.rz-codes.com/wp-content/uploads/2026/12/Screenshot-2026-12-09-at-6.58.48-in-the-evening.png",
+    "description": "Self-hosted overnight coding agents: Notion tasks → Claude Code plans and reviews, Cursor codes, draft PRs. Stays inside your subscriptions.",
+    "link": "https://github.com/rabira-hierpa/nightshift",
+    "demo": "https://nightshift.rzcodes.com",
+    "tags": [
+      "Ai",
+      "Agents",
+      "Orchestration",
+      "AIAgents"
+    ],
+    "appType": "web",
+    "order": -2
+  },
+  {
+    "title": "Nota",
+    "image": "https://blog.rz-codes.com/wp-content/uploads/2026/12/Screenshot-2026-12-09-at-7.04.28-in-the-evening.png",
+    "description": "Offline Amharic notes you can write or speak: Markdown editing, voice notes and live dictation, transcribed locally with the Hohe model. macOS, Windows, Linux.",
+    "link": "https://github.com/rabira-hierpa/Nota",
+    "demo": "https://nota.et",
+    "tags": [
+      "Electron",
+      "speech-to-text",
+      "offline-first"
+    ],
+    "appType": "web",
+    "order": -1
   }
 ]

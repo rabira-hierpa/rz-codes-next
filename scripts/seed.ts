@@ -169,7 +169,7 @@ async function main() {
       // absent on 10 of 19 rows — default it rather than assuming the key exists
       discontinued: a.discontinued === true,
       tags: list(a.tags),
-      order: i,
+      order: a.order ?? i,
     })
   }
 

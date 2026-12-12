@@ -165,7 +165,7 @@ export const work = {
     },
   ] satisfies CaseStudy[],
   more: [
-    { label: 'Browse all 19 web and mobile apps', href: '/apps' },
+    { label: 'Browse all 21 web and mobile apps', href: '/apps' },
     { label: 'Spatial and AI research projects', href: '/projects' },
     { label: 'Explore open-source code on GitHub', href: 'https://github.com/rabira-hierpa' },
   ],
