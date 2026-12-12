@@ -17,7 +17,7 @@ services:
       context: .
       dockerfile: Dockerfile
       args:
-        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://www.rz-codes.com}
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://rzcodes.com}
     restart: unless-stopped
     depends_on:
       postgres:
@@ -28,7 +28,7 @@ services:
       HOSTNAME: 0.0.0.0
       DATABASE_URI: postgres://${POSTGRES_USER:-rzcodes}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}@postgres:5432/${POSTGRES_DB:-rzcodes}
       PAYLOAD_SECRET: ${PAYLOAD_SECRET:?PAYLOAD_SECRET is required}
-      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://www.rz-codes.com}
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://rzcodes.com}
       REVALIDATE_SECRET: ${REVALIDATE_SECRET:-}
       WPGRAPHQL_URL: ${WPGRAPHQL_URL:-}
       GA_TRACKING_ID: ${GA_TRACKING_ID:-}

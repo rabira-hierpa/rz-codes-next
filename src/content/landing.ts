@@ -16,9 +16,9 @@ import type { StaticImageData } from 'next/image'
 export { CONTACT, CTA, SITE_URL, contact } from './site'
 
 export const meta = {
-  title: 'Rabra Hierpa | Senior Software Engineer for Map-Heavy Web Apps | Rz Codes',
+  title: 'Rabra Hierpa | Senior Software Engineer, Web Maps | Rz Codes',
   description:
-    'Rabra Hierpa is a senior software engineer building production web and map-heavy applications with TypeScript, React, Next.js and Mapbox. Creator of Dandii and engineer behind SoundSite, SoundSurfer and WRI web tools.',
+    'Rabra Hierpa is a senior software engineer building web and map-heavy apps with TypeScript, React, Next.js and Mapbox. Creator of Dandii and Nightshift.',
 }
 
 export const hero = {

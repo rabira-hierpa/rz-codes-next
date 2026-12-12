@@ -13,6 +13,13 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: '/:path*', headers: [{ key: 'Referrer-Policy', value: 'same-origin' }] }]
   },
+  async redirects() {
+    return [
+      // The old site served the blog under /blog; it has its own host now.
+      { source: '/blog', destination: 'https://blog.rz-codes.com', permanent: true },
+      { source: '/favicon.ico', destination: '/logo.svg', permanent: false },
+    ]
+  },
   images: {
     localPatterns: [
       {

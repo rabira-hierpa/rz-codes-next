@@ -23,7 +23,7 @@ ENV NEXT_TELEMETRY_DISABLED=1
 ENV NODE_ENV=production
 # Placeholder values allow Payload's buildConfig() to load during `next build`
 # without requiring a live Postgres instance or production secrets at build time.
-ARG NEXT_PUBLIC_SITE_URL=https://www.rz-codes.com
+ARG NEXT_PUBLIC_SITE_URL=https://rzcodes.com
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
 ENV PAYLOAD_SECRET=build-time-placeholder-secret
 ENV DATABASE_URI=postgres://build:build@127.0.0.1:5432/build

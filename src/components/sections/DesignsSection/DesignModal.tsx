@@ -2,6 +2,8 @@
 
 import React, { useState } from 'react'
 
+import { ShareMenu } from '@/components/common/ShareMenu'
+
 export type DesignModalProps = {
   design: string
   index: number
@@ -9,7 +11,8 @@ export type DesignModalProps = {
   onClose: () => void
   onNext: () => void
   onPrevious: () => void
-  onShare: () => void
+  sharePath: string
+  shareText: string
   onDownload: () => void
 }
 
@@ -20,7 +23,8 @@ export function DesignModal({
   onClose,
   onNext,
   onPrevious,
-  onShare,
+  sharePath,
+  shareText,
   onDownload,
 }: DesignModalProps) {
   const [imageLoaded, setImageLoaded] = useState(false)
@@ -127,6 +131,9 @@ export function DesignModal({
           )}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
+            ref={(el) => {
+              if (el?.complete) setImageLoaded(true)
+            }}
             src={design}
             alt={`Design ${index + 1}`}
             className={`max-w-full max-h-[80vh] object-contain rounded-lg shadow-2xl transition-opacity duration-500 ${
@@ -138,8 +145,9 @@ export function DesignModal({
 
         {/* Action Buttons */}
         <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex gap-4">
-          <button
-            onClick={onShare}
+          <ShareMenu
+            path={sharePath}
+            text={shareText}
             className="flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
           >
             <svg
@@ -156,7 +164,7 @@ export function DesignModal({
               />
             </svg>
             Share
-          </button>
+          </ShareMenu>
 
           <button
             onClick={onDownload}
