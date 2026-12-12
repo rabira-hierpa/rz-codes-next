@@ -1,4 +1,5 @@
 import React from 'react'
+import { yearsOfExperience } from '@/lib/experience'
 
 export function AboutHero() {
   return (
@@ -41,7 +42,7 @@ export function AboutHero() {
         <div className="flex flex-wrap justify-center gap-8 mt-12 animate-fade-in-up">
           <div className="text-center">
             <div className="text-4xl font-bold text-primary-600 dark:text-primary-400">
-              7+
+              {yearsOfExperience()}+
             </div>
             <div className="text-sm text-gray-600 dark:text-gray-400 mt-1">
               Years Experience
