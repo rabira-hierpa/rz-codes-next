@@ -2,6 +2,7 @@
 import { NextRequest } from 'next/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
+import { SITE_URL } from '@/content/site'
 import { proxy } from '@/proxy'
 
 const request = (host: string, authorization?: string) =>
@@ -46,5 +47,15 @@ describe('proxy', () => {
     vi.stubEnv('BASIC_AUTH_USER', 'someone')
     expect(proxy(request('dev.rzcodes.com', basic('rz', 'example-only'))).status).toBe(401)
     expect(proxy(request('dev.rzcodes.com', basic('someone', 'example-only'))).status).toBe(200)
+  })
+
+  it('sends www to the canonical host, keeping path and query', () => {
+    vi.stubEnv('BASIC_AUTH_PASSWORD', '')
+    const { host } = new URL(SITE_URL)
+    const response = proxy(
+      new NextRequest(`https://www.${host}/apps?app=nota`, { headers: { host: `www.${host}` } }),
+    )
+    expect(response.status).toBe(301)
+    expect(response.headers.get('location')).toBe(`${SITE_URL}/apps?app=nota`)
   })
 })

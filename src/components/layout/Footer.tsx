@@ -1,5 +1,6 @@
 import React from 'react'
 import Link from 'next/link'
+import { ShareMenu } from '@/components/common/ShareMenu'
 import { ContactForm } from '@/components/sections/AboutSection/ContactForm'
 
 const quickLinks = [
@@ -147,13 +148,19 @@ export function Footer() {
                 © {year} Rz Codes. All rights reserved. Made with{' '}
                 <span className="text-red-500 inline-block animate-pulse">♥</span> by{' '}
                 <a
-                  href="https://www.rz-codes.com"
+                  href="/about"
                   className="text-secondary-600 dark:text-secondary-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors font-semibold"
                 >
                   Rabra Hierpa
                 </a>
               </div>
               <div className="flex items-center gap-6 text-sm">
+                <ShareMenu
+                  text="Rabra Hierpa, software engineer and GIS developer"
+                  label="Share this page"
+                  className="min-h-11 text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+                />
+                <span className="text-gray-300 dark:text-gray-700">|</span>
                 <Link
                   href="/about"
                   className="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"

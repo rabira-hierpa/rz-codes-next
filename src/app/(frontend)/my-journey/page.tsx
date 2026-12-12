@@ -2,14 +2,18 @@ import type { Metadata } from 'next'
 import { getPayload } from 'payload'
 import config from '@payload-config'
 import { WorkExperience } from '@/components/sections/AboutSection/WorkExperience'
+import { JsonLd } from '@/components/seo/JsonLd'
+import { pageMetadata } from '@/lib/seo'
+import { breadcrumbs } from '@/lib/structured-data'
 
 export const dynamic = 'force-dynamic'
 
-export const metadata: Metadata = {
-  title: 'My Journey | Professional Experience & Career Timeline',
+export const metadata: Metadata = pageMetadata({
+  title: 'Career Journey: Software and GIS Since 2017 | Rabra Hierpa',
   description:
-    'Career timeline and experience: from software engineering to full-stack development and GIS, across teams and continents.',
-}
+    'Career timeline of Rabra Hierpa, from junior software engineer to full-stack developer and GIS specialist, across teams and continents since 2017.',
+  path: '/my-journey',
+})
 
 async function getWorkExperience() {
   const payload = await getPayload({ config })
@@ -40,6 +44,7 @@ export default async function MyJourneyPage() {
 
   return (
     <div className="min-h-screen">
+      <JsonLd data={breadcrumbs('My Journey', '/my-journey')} />
       {/* Hero Section */}
       <section className="py-20 px-6 md:px-12 lg:px-20 bg-gradient-to-br from-primary-50 to-secondary-50 dark:from-gray-900 dark:to-gray-800">
         <div className="max-w-4xl mx-auto text-center">

@@ -1,10 +1,19 @@
 import { NextResponse, type NextRequest } from 'next/server'
 
+import { SITE_URL } from '@/content/site'
+
 /**
  * Password gate for non-public deployments. Off unless BASIC_AUTH_PASSWORD is set,
  * so production and local development are unaffected.
  */
 export function proxy(request: NextRequest) {
+  // One canonical host: www.<site> answers with a permanent redirect.
+  const canonical = new URL(SITE_URL).host
+  if (request.headers.get('host') === `www.${canonical}`) {
+    const { pathname, search } = request.nextUrl
+    return NextResponse.redirect(new URL(`${pathname}${search}`, SITE_URL), 301)
+  }
+
   const password = process.env.BASIC_AUTH_PASSWORD
 
   if (password) {

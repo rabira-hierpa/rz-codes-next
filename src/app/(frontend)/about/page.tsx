@@ -4,14 +4,19 @@ import config from '@payload-config'
 import { AboutHero } from '@/components/sections/AboutSection/AboutHero'
 import { AboutStory } from '@/components/sections/AboutSection/AboutStory'
 import { CompanyShowcase } from '@/components/sections/AboutSection/CompanyShowcase'
+import { JsonLd } from '@/components/seo/JsonLd'
+import { pageMetadata } from '@/lib/seo'
+import { breadcrumbs } from '@/lib/structured-data'
 
 export const dynamic = 'force-dynamic'
 
-export const metadata: Metadata = {
-  title: 'About Me',
+export const metadata: Metadata = pageMetadata({
+  title: 'About Rabra Hierpa | Software Engineer and GIS Developer',
   description:
-    'About Rabra Hierpa (Rz Codes): full-stack developer and GIS specialist, companies worked with, and how to get in touch.',
-}
+    'About Rabra Hierpa: full-stack developer and GIS specialist since 2017, the companies and organizations worked with, and how to get in touch.',
+  path: '/about',
+  type: 'profile',
+})
 
 async function getCompanies() {
   const payload = await getPayload({ config })
@@ -35,6 +40,7 @@ export default async function AboutPage() {
 
   return (
     <div className="min-h-screen">
+      <JsonLd data={breadcrumbs('About', '/about')} />
       <AboutHero />
       <AboutStory />
       <CompanyShowcase companies={companies} />

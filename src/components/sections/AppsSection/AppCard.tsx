@@ -1,5 +1,8 @@
 import React from 'react'
 
+import { ShareMenu } from '@/components/common/ShareMenu'
+import { slugify } from '@/lib/seo'
+
 export type AppCardProps = {
   title: string
   description: string
@@ -38,9 +41,12 @@ export function AppCard({
   // Filter out "Archived" tag from display
   const displayTags = tags.filter((tag) => tag !== 'Archived')
 
+  const slug = slugify(title)
+
   return (
     <div
-      className={`project-card project-card-glow-${glowIndex} bg-white dark:bg-surface-dark rounded-lg shadow-md hover:shadow-2xl transform hover:-translate-y-2 flex flex-col border border-gray-100 dark:border-gray-700 transition-all duration-300`}
+      id={`app-${slug}`}
+      className={`target:ring-4 target:ring-primary-500 scroll-mt-24 project-card project-card-glow-${glowIndex} bg-white dark:bg-surface-dark rounded-lg shadow-md hover:shadow-2xl transform hover:-translate-y-2 flex flex-col border border-gray-100 dark:border-gray-700 transition-all duration-300`}
     >
       {/* App Image */}
       <div className="relative h-48 overflow-hidden bg-gray-100 dark:bg-gray-800 rounded-t-lg">
@@ -113,6 +119,13 @@ export function AppCard({
             </a>
           ) : null}
         </div>
+
+        <ShareMenu
+          path={`/apps?app=${slug}#app-${slug}`}
+          text={`${title}, built by Rabra Hierpa`}
+          label={`Share ${title}`}
+          className="mb-4 min-h-11 self-start text-sm font-semibold text-primary-600 hover:underline dark:text-primary-400"
+        />
 
         {/* Tags */}
         <div className="flex flex-wrap gap-2">

@@ -7,12 +7,19 @@ import { ThemeProvider } from '@/components/theme/ThemeProvider'
 import { ThemeToggle } from '@/components/theme/ThemeToggle'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
+import { JsonLd } from '@/components/seo/JsonLd'
+import { SITE_URL } from '@/content/site'
 import { geistMono, geistSans } from '@/lib/fonts'
+import { siteGraph } from '@/lib/structured-data'
 
 export const metadata: Metadata = {
-  title: 'Rz Codes',
+  metadataBase: new URL(SITE_URL),
+  title: { default: 'Rabra Hierpa | Rz Codes', template: '%s | Rz Codes' },
   description:
     'Portfolio of Rabra Hierpa (Rz Codes): full-stack developer, GIS specialist, and open-source contributor.',
+  applicationName: 'Rz Codes',
+  authors: [{ name: 'Rabra Hierpa', url: SITE_URL }],
+  icons: { icon: '/logo.svg' },
 }
 
 /**
@@ -53,6 +60,7 @@ export default function FrontendLayout({ children }: { children: React.ReactNode
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
+        <JsonLd data={siteGraph} />
         <ThemeProvider>
           <div className="min-h-screen bg-background-light dark:bg-background-dark transition-colors duration-300 flex flex-col">
             <a
