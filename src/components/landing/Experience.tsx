@@ -50,8 +50,6 @@ export function Experience() {
             ))}
           </ol>
 
-          <p className="mt-6 leading-relaxed text-neutral-600 dark:text-neutral-400 sm:ml-[12rem]">{experience.also}</p>
-
           <div className={`${row} mt-10`}>
             <h3 className={label}>Education</h3>
             <div>

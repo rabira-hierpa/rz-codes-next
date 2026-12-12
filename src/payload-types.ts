@@ -73,6 +73,7 @@ export interface Config {
     companies: Company;
     'work-experience': WorkExperience;
     expertise: Expertise;
+    'github-repos': GithubRepo;
     media: Media;
     users: User;
     'payload-kv': PayloadKv;
@@ -88,6 +89,7 @@ export interface Config {
     companies: CompaniesSelect<false> | CompaniesSelect<true>;
     'work-experience': WorkExperienceSelect<false> | WorkExperienceSelect<true>;
     expertise: ExpertiseSelect<false> | ExpertiseSelect<true>;
+    'github-repos': GithubReposSelect<false> | GithubReposSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -386,6 +388,51 @@ export interface Expertise {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Configurable GitHub repositories shown in the "Top starred on GitHub" section on the homepage. Live star and fork counts refresh from GitHub automatically.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "github-repos".
+ */
+export interface GithubRepo {
+  id: number;
+  /**
+   * Repository name under @rabira-hierpa (e.g. dandii, project-watchdog).
+   */
+  name: string;
+  /**
+   * Optional custom summary. Falls back to the GitHub repository description when empty.
+   */
+  description?: string | null;
+  /**
+   * Full GitHub repository URL (e.g. https://github.com/rabira-hierpa/dandii).
+   */
+  repoUrl: string;
+  /**
+   * Optional live demo or documentation URL.
+   */
+  homepage?: string | null;
+  /**
+   * Primary language badge (auto-enriched from GitHub when empty).
+   */
+  language?: string | null;
+  /**
+   * Fallback star count shown if GitHub API is unreachable.
+   */
+  stars?: number | null;
+  /**
+   * Fallback fork count shown if GitHub API is unreachable.
+   */
+  forks?: number | null;
+  /**
+   * Show this repository on the landing page.
+   */
+  featured?: boolean | null;
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
@@ -457,6 +504,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'expertise';
         value: number | Expertise;
+      } | null)
+    | ({
+        relationTo: 'github-repos';
+        value: number | GithubRepo;
       } | null)
     | ({
         relationTo: 'media';
@@ -640,6 +691,24 @@ export interface ExpertiseSelect<T extends boolean = true> {
   description?: T;
   iconKey?: T;
   accent?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "github-repos_select".
+ */
+export interface GithubReposSelect<T extends boolean = true> {
+  name?: T;
+  description?: T;
+  repoUrl?: T;
+  homepage?: T;
+  language?: T;
+  stars?: T;
+  forks?: T;
+  featured?: T;
   order?: T;
   updatedAt?: T;
   createdAt?: T;

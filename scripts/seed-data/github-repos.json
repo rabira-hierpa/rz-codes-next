@@ -1,0 +1,46 @@
+[
+  {
+    "order": 0,
+    "name": "project-watchdog",
+    "description": "Project management system helping students and advisors collaborate with task assignment, progress reports, archives and project history.",
+    "repoUrl": "https://github.com/rabira-hierpa/project-watchdog",
+    "homepage": "",
+    "language": "JavaScript",
+    "stars": 26,
+    "forks": 6,
+    "featured": true
+  },
+  {
+    "order": 1,
+    "name": "dandii",
+    "description": "Role-based public transport route management and trip planning system for Addis Ababa, built on the DT4A GTFS feed.",
+    "repoUrl": "https://github.com/rabira-hierpa/dandii",
+    "homepage": "https://dandii.app",
+    "language": "TypeScript",
+    "stars": 11,
+    "forks": 2,
+    "featured": true
+  },
+  {
+    "order": 2,
+    "name": "rant",
+    "description": "Full-stack web application boilerplate combining React, Ant Design, NestJS and Tailwind CSS.",
+    "repoUrl": "https://github.com/rabira-hierpa/rant",
+    "homepage": "",
+    "language": "TypeScript",
+    "stars": 7,
+    "forks": 1,
+    "featured": true
+  },
+  {
+    "order": 3,
+    "name": "nightshift",
+    "description": "Self-hosted overnight coding agents that turn Notion tasks into planned, reviewed draft PRs inside your existing subscriptions.",
+    "repoUrl": "https://github.com/rabira-hierpa/nightshift",
+    "homepage": "https://nightshift.rzcodes.com",
+    "language": "TypeScript",
+    "stars": 3,
+    "forks": 0,
+    "featured": true
+  }
+]

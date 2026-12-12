@@ -50,6 +50,7 @@ const SEEDED_COLLECTIONS = [
   'companies',
   'work-experience',
   'expertise',
+  'github-repos',
 ] as const
 
 type SeedCollection = (typeof SEEDED_COLLECTIONS)[number]
@@ -281,6 +282,22 @@ async function main() {
       iconKey: e.iconKey,
       accent: e.accent,
       order: e.order,
+    })
+  }
+
+  // --- github repos ----------------------------------------------------------
+  const githubRepos = read<any[]>('github-repos.json')
+  for (const r of githubRepos) {
+    await upsert('github-repos', 'name', r.name, {
+      name: r.name,
+      description: r.description || undefined,
+      repoUrl: r.repoUrl,
+      homepage: r.homepage || undefined,
+      language: r.language || undefined,
+      stars: r.stars ?? 0,
+      forks: r.forks ?? 0,
+      featured: r.featured ?? true,
+      order: r.order ?? 0,
     })
   }
 

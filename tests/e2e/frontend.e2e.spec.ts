@@ -19,9 +19,18 @@ test.describe('Frontend', () => {
     await expect(page.getByRole('heading', { name: 'Selected work' })).toBeVisible()
 
     // Map-heavy apps are showcased for HR managers and startup founders.
-    await expect(page.getByRole('heading', { name: /SoundSite/i })).toBeVisible()
-    await expect(page.getByRole('heading', { name: /Dandii/i })).toBeVisible()
-    await expect(page.getByRole('heading', { name: /SoundSurfer/i })).toBeVisible()
+    const workSection = page.locator('#work')
+    await expect(workSection.getByRole('heading', { name: /SoundSite/i })).toBeVisible()
+    await expect(workSection.getByRole('heading', { name: /Dandii/i })).toBeVisible()
+    await expect(workSection.getByRole('heading', { name: /SoundSurfer/i })).toBeVisible()
+
+    // Latest writing and top starred GitHub repos sit after Selected work.
+    await expect(page.getByRole('heading', { name: 'Latest writing' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Top starred on GitHub' })).toBeVisible()
+
+    // Recent experience shows only the last three roles on the landing page.
+    await expect(page.getByRole('heading', { name: 'Recent experience' })).toBeVisible()
+    await expect(page.locator('#experience ol > li')).toHaveCount(3)
   })
 
   // House style for the landing copy (src/content/landing.ts): "-" for ranges,
