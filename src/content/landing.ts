@@ -171,6 +171,20 @@ export const work = {
   ],
 }
 
+export const writing = {
+  heading: 'Latest writing',
+  intro: 'Technical notes on web mapping, Next.js architecture and software engineering workflows.',
+  more: { label: 'All posts on blog.rz-codes.com', href: 'https://blog.rz-codes.com' },
+  empty: 'Read recent technical articles directly on blog.rz-codes.com.',
+}
+
+export const openSource = {
+  heading: 'Top starred on GitHub',
+  intro: 'Most starred public repositories built and maintained under @rabira-hierpa.',
+  more: { label: 'All repositories on GitHub', href: 'https://github.com/rabira-hierpa?tab=repositories' },
+  empty: 'Browse public repositories directly on GitHub.',
+}
+
 export const skills = {
   heading: 'Core skills',
   intro:
@@ -221,8 +235,8 @@ export const skills = {
 }
 
 export const experience = {
-  heading: 'Experience',
-  intro: 'Shipping production web, mobile and map-heavy software since 2017 across SaaS teams and global organizations.',
+  heading: 'Recent experience',
+  intro: 'Most recent engineering roles. Full history from 2017 is on the journey page.',
   roles: [
     {
       period: '2025 - Present',
@@ -248,32 +262,7 @@ export const experience = {
       summary:
         'Delivered four web apps, Chrome extensions and SDKs in React, TypeScript, React Native, NestJS, PostgreSQL and Redis. Led CI/CD automation as team lead and cut system failure rates by 75% via load testing.',
     },
-    {
-      period: '2018 - 2019, 2024',
-      title: 'GIS Developer, later Research Consultant',
-      org: 'World Resources Institute',
-      place: 'Addis Ababa and remote',
-      summary:
-        'Built web-based mapping apps, maintained the Digital Transport for Africa site, supported the AddisMap mobile app, and returned in 2024 to build ArcGIS and web tools for the 16-city transit accessibility study.',
-    },
-    {
-      period: '2018 - 2020',
-      title: 'Software Engineer',
-      org: 'Med Innovations',
-      place: 'Addis Ababa',
-      summary:
-        'Developed multi-table reservation workflows, state management, an admin reporting dashboard and Jest UI tests for a restaurant platform in React and LoopBack.',
-    },
-    {
-      period: '2017 - 2018',
-      title: 'Junior Software Engineer',
-      org: 'Ethiopian Airlines',
-      place: 'Addis Ababa',
-      summary: 'Built and deployed the cross-platform mobile app for the Ethiopian e-VISA system using Xamarin, C# and ASP.NET.',
-    },
   ],
-  /** Accounts for the remaining logos in the proof strip plus open-source ML research. */
-  also: 'Also Senior Software Engineer (contract) at Teknika Corporation (React, Redux, monorepo consolidation and Azure DevOps CI/CD, 2022) and freelance spatial developer for Integration Consulting Group (2021).',
   education: {
     title: 'MSc in Computer Science, Data and Web Engineering',
     org: 'Addis Ababa University',

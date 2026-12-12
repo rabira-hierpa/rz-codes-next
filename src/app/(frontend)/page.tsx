@@ -4,11 +4,13 @@ import React from 'react'
 import '@/components/landing/landing.css'
 import { Experience } from '@/components/landing/Experience'
 import { Hero } from '@/components/landing/Hero'
+import { LatestBlogs } from '@/components/landing/LatestBlogs'
 import { ProofStrip } from '@/components/landing/ProofStrip'
 import { SelectedWork } from '@/components/landing/SelectedWork'
 import { Skills } from '@/components/landing/Skills'
+import { TopRepos } from '@/components/landing/TopRepos'
 import { CONTACT, SITE_URL, experience, hero, meta } from '@/content/landing'
-import { getLandingLogos } from '@/lib/landing-data'
+import { getLandingLogos, getLatestBlogPosts, getTopStarredRepos } from '@/lib/landing-data'
 
 export const dynamic = 'force-dynamic'
 
@@ -55,7 +57,11 @@ const personJsonLd = {
 }
 
 export default async function HomePage() {
-  const logos = await getLandingLogos()
+  const [logos, posts, repos] = await Promise.all([
+    getLandingLogos(),
+    getLatestBlogPosts(3),
+    getTopStarredRepos(4),
+  ])
 
   return (
     <div className="font-geist text-neutral-900 dark:text-neutral-100">
@@ -66,6 +72,8 @@ export default async function HomePage() {
       <Hero />
       <ProofStrip logos={logos} />
       <SelectedWork />
+      <LatestBlogs posts={posts} />
+      <TopRepos repos={repos} />
       <Skills />
       <Experience />
     </div>
