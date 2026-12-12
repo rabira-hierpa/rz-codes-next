@@ -33,6 +33,9 @@ services:
       WPGRAPHQL_URL: ${WPGRAPHQL_URL:-}
       GA_TRACKING_ID: ${GA_TRACKING_ID:-}
       BLOB_READ_WRITE_TOKEN: ${BLOB_READ_WRITE_TOKEN:-}
+      # Set on private deployments (dev) to require a password. Empty = public.
+      BASIC_AUTH_USER: ${BASIC_AUTH_USER:-rz}
+      BASIC_AUTH_PASSWORD: ${BASIC_AUTH_PASSWORD:-}
     expose:
       - '3000'
     volumes:
@@ -52,6 +55,35 @@ services:
       interval: 5s
       timeout: 5s
       retries: 20
+
+  # Nightly database dump. One file per day of the month, so about a month is kept
+  # and each file is overwritten by the next month's. Restore with pg_restore.
+  db-backup:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGHOST: postgres
+      PGUSER: ${POSTGRES_USER:-rzcodes}
+      PGPASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+      PGDATABASE: ${POSTGRES_DB:-rzcodes}
+    volumes:
+      - dbbackups:/backups
+    entrypoint: ['/bin/sh', '-c']
+    command:
+      - |
+        while true; do
+          file=/backups/db-day-$$(date -u +%d).dump
+          if pg_dump --format=custom --file=/backups/in-progress; then
+            mv /backups/in-progress "$$file"
+            echo "backup written: $$file"
+          else
+            echo "backup FAILED"
+          fi
+          sleep 86400
+        done
 
   # One-off seeder for initial VPS setup (not started during normal deploys).
   seed:
@@ -75,3 +107,4 @@ services:
 volumes:
   pgdata:
   media:
+  dbbackups:
