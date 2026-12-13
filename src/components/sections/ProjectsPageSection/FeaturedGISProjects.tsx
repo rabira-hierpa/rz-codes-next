@@ -1,4 +1,5 @@
 import React from 'react'
+import { CmsImage } from '@/components/common/CmsImage'
 
 export type FeaturedGISProject = {
   id: string | number
@@ -70,11 +71,12 @@ export function FeaturedGISProjects({ featured }: FeaturedGISProjectsProps) {
                     {/* Image */}
                     <div className="aspect-video bg-gray-100 dark:bg-gray-800 relative overflow-hidden">
                       {project.image ? (
-                        <img
+                        <CmsImage
                           src={project.image}
                           alt={project.title}
                           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                          loading="lazy"
+                          fill
+                          sizes="(min-width: 1024px) 600px, 100vw"
                         />
                       ) : null}
                       {/* Overlay */}

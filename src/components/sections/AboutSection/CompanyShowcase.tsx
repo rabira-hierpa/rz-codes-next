@@ -1,4 +1,5 @@
 import React from 'react'
+import { CmsImage } from '@/components/common/CmsImage'
 
 export type CompanyShowcaseItem = {
   name: string
@@ -74,12 +75,12 @@ export function CompanyShowcase({ companies }: CompanyShowcaseProps) {
                   {/* Company Logo */}
                   <div className="w-full h-24 flex items-center justify-center mb-3 relative">
                     {company.logoUrl ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
+                      <CmsImage
                         src={company.logoUrl}
                         alt={company.name}
                         className="max-w-full max-h-full object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300"
-                        loading="lazy"
+                        fill
+                        sizes="200px"
                       />
                     ) : (
                       <span className="text-sm font-semibold text-gray-500 dark:text-gray-400 text-center">

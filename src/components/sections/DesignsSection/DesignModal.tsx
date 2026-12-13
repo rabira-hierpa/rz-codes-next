@@ -3,6 +3,7 @@
 import React, { useState } from 'react'
 
 import { ShareMenu } from '@/components/common/ShareMenu'
+import { CmsImage } from '@/components/common/CmsImage'
 
 export type DesignModalProps = {
   design: string
@@ -129,17 +130,16 @@ export function DesignModal({
               <div className="loader"></div>
             </div>
           )}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            ref={(el) => {
-              if (el?.complete) setImageLoaded(true)
-            }}
+          <CmsImage
             src={design}
             alt={`Design ${index + 1}`}
-            className={`max-w-full max-h-[80vh] object-contain rounded-lg shadow-2xl transition-opacity duration-500 ${
+            className={`h-auto w-auto max-w-full max-h-[80vh] object-contain rounded-lg shadow-2xl transition-opacity duration-500 ${
               imageLoaded ? 'opacity-100' : 'opacity-0'
             }`}
             onLoad={() => setImageLoaded(true)}
+            width={1600}
+            height={1600}
+            sizes="(min-width: 1280px) 1280px, 100vw"
           />
         </div>
 
