@@ -1,6 +1,7 @@
 'use client'
 
 import React from 'react'
+import { CmsImage } from '@/components/common/CmsImage'
 
 export type GISProjectCardProps = {
   title: string
@@ -35,12 +36,15 @@ export function GISProjectCard({
     >
       {/* Map Preview with Overlay */}
       <div className="relative h-64 overflow-hidden bg-gray-100 dark:bg-gray-800">
-        <img
-          src={img}
-          alt={title}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-          loading="lazy"
-        />
+        {img ? (
+          <CmsImage
+            src={img}
+            alt={title}
+            fill
+            sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-110"
+          />
+        ) : null}
         {/* Gradient Overlay on Hover */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
           <div className="absolute bottom-4 left-4 right-4 flex gap-2">
