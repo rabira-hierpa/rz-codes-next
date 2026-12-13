@@ -2,6 +2,7 @@ import React from 'react'
 
 import { ShareMenu } from '@/components/common/ShareMenu'
 import { slugify } from '@/lib/seo'
+import { CmsImage } from '@/components/common/CmsImage'
 
 export type AppCardProps = {
   title: string
@@ -51,11 +52,12 @@ export function AppCard({
       {/* App Image */}
       <div className="relative h-48 overflow-hidden bg-gray-100 dark:bg-gray-800 rounded-t-lg">
         {image ? (
-          <img
+          <CmsImage
             src={image}
             alt={title}
             className="w-full h-full object-cover transition-transform duration-300 hover:scale-110"
-            loading="lazy"
+            fill
+            sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
           />
         ) : null}
         {/* Archived Badge - Top Left */}

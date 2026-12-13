@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback, useMemo } from 'react'
 import { DesignModal } from './DesignModal'
 import { ShareMenu } from '@/components/common/ShareMenu'
 import { designCategoryOrder, getDesignCategory } from '@/lib/design-categories'
+import { CmsImage } from '@/components/common/CmsImage'
 
 export type DesignsPageDesign = {
   id: string
@@ -135,13 +136,13 @@ export function DesignsPageClient({ designs, initialDesignId }: DesignsPageClien
                     tabIndex={0}
                     aria-label={`Open design ${index + 1}`}
                   >
-                    <div className="aspect-[3/4] overflow-hidden">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
+                    <div className="relative aspect-[3/4] overflow-hidden">
+                      <CmsImage
                         src={design.imageUrl}
                         alt={design.title || `Design ${index + 1}`}
                         className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
-                        loading="lazy"
+                        fill
+                        sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw"
                       />
                     </div>
 

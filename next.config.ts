@@ -21,6 +21,8 @@ const nextConfig: NextConfig = {
     ]
   },
   images: {
+    // Source images rarely change; keep resized copies for a month.
+    minimumCacheTTL: 60 * 60 * 24 * 31,
     localPatterns: [
       {
         pathname: '/api/media/file/**',

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 
 import { SITE_URL } from '@/content/site'
+import { canOptimize } from '@/lib/images'
 
 export const SITE_NAME = 'Rz Codes'
 export const TWITTER_HANDLE = '@rzcodes'
@@ -33,7 +34,12 @@ export function pageMetadata({
   image?: { url: string; alt: string }
   type?: 'website' | 'profile'
 }): Metadata {
-  const card = image ?? { url: cardImage(title.split(' | ')[0], description), alt: title }
+  // Originals run to several MB, more than some apps will fetch for a preview.
+  const shared =
+    image && canOptimize(image.url)
+      ? { ...image, url: `/_next/image?url=${encodeURIComponent(image.url)}&w=1200&q=75` }
+      : image
+  const card = shared ?? { url: cardImage(title.split(' | ')[0], description), alt: title }
   const images = [image ? card : { ...card, width: 1200, height: 630 }]
 
   return {
